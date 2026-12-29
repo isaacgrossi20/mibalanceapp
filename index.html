@@ -1,0 +1,1019 @@
+<!doctype html><html lang="es-AR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f7f7fc"><meta name="apple-mobile-web-app-capable" content="yes"><title>MiBalance</title>
+<style>@font-face{font-family:DM;src:url(DMSans_400Regular.ttf)}@font-face{font-family:DM;src:url(DMSans_700Bold.ttf);font-weight:700}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;background:#f7f7fc;color:#191933;font:15px DM,Arial,sans-serif;--p:#5c40dc;--sub:#686980;--bd:#e7e6f1}button,input,select{color:inherit;font:inherit;border:0;background:none;min-width:0}button{font-weight:700;cursor:pointer;min-height:44px;display:flex;align-items:center;justify-content:center;gap:7px;padding:0 10px;border-radius:14px}button:active{transform:scale(.97)}:focus-visible{outline:3px solid #8b83ff}svg{flex-shrink:0;vertical-align:middle}.line,.brand{display:flex;align-items:center;justify-content:space-between;gap:8px}.wrap{max-width:1060px;margin:auto;padding:0 18px}header{padding:calc(14px + env(safe-area-inset-top)) 0 10px}.brand{font-size:21px;letter-spacing:-1px;font-weight:700}#mode{background:#ece7ff;color:#5533c6;font-size:12px;min-height:32px;border-radius:18px}#settings{padding:0;width:36px;color:#484562}
+#period{justify-content:center;gap:7px;margin:5px 0 14px}#month{font-size:17px;letter-spacing:-.5px;min-width:166px}#prev,#next{width:42px;color:var(--sub)}
+.hero{background:linear-gradient(120deg,#4734bb,#6444e3 58%,#805ff4);border-radius:25px;color:white;box-shadow:0 9px 22px #4422ad1a;overflow:hidden}.top{padding:20px 21px 22px;background:url(hills.svg) right bottom/auto 100% no-repeat;position:relative}.eye{padding:0;min-height:30px;font-size:14px;font-weight:400}.big{font-size:clamp(27px,8.7vw,41px);letter-spacing:-1.6px;line-height:1.18;margin:6px 0 9px;font-weight:700;text-shadow:0 2px 9px #32169250;overflow-wrap:anywhere}.top small{font-size:12px;color:#eeeaff}.lower{padding:17px 20px 19px;background:#38258f88}.lower .line>div{flex:1}.lower .line>div+div{padding-left:14px;border-left:1px solid #ffffff38}.lower strong{display:block;font-size:clamp(15px,4.7vw,21px);letter-spacing:-.5px;overflow-wrap:anywhere}.lower small{color:#f2eeff;display:flex;align-items:center;gap:6px;margin-bottom:4px}.dot{display:inline-block;width:8px;height:8px;background:#7df3cc;border-radius:50%}.orange{background:#ffcc88}.bar{height:7px;border-radius:9px;background:#ffffff38;overflow:hidden;margin-top:15px}.bar i{display:block;height:100%;border-radius:9px;background:#7df3cc}
+h2{font-size:21px;letter-spacing:-.8px;margin:0}h3{font-size:17px;margin:0}.heading{margin:22px 0 13px}.heading span{font-size:13px;color:var(--sub)}.tabs{display:flex;gap:5px;padding:4px;border-radius:16px;background:#eaeaf3;margin:0 0 14px}.tabs button{flex:1;min-height:37px;font-size:13px;color:#62617a;padding:0 4px}.tabs .on{background:white;color:var(--p);box-shadow:0 2px 5px #2725680d;border-radius:12px}
+.card{background:white;border:1px solid var(--bd);border-radius:21px;overflow:hidden;box-shadow:0 4px 14px #36347a04}.row{width:100%;text-align:left;justify-content:start;padding:16px 14px;gap:11px;border-radius:0}.row+.row,.item+.item{border-top:1px solid #f0eff6}.badge{width:43px;height:43px;flex-shrink:0;border-radius:14px;display:grid;place-items:center}.row div:nth-child(2){flex:1;min-width:0}.row b,.row small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.row b{font-size:15px;letter-spacing:-.35px}.row small{font-size:12px;color:var(--sub);margin-top:4px;font-weight:400}.right{text-align:right;max-width:52%}.pill{display:inline-block;color:#9c580e;background:#fff1d9;border-radius:8px;padding:3px 7px;font-size:11px;margin-top:4px}.done{color:#007751;background:#def8ed}.partial{color:#5843c5;background:#f0ecff}.late{color:#ba3346;background:#ffebee}
+main.wrap{padding-bottom:calc(132px + env(safe-area-inset-bottom))}nav{position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid var(--bd);padding:5px 0 calc(6px + env(safe-area-inset-bottom));z-index:2}nav .line{max-width:480px;margin:auto;justify-content:space-around}nav button{flex-direction:column;color:var(--sub);gap:3px;font-size:12px;width:94px;height:57px}nav .active{color:var(--p)}#add{width:59px;height:59px;background:var(--p);color:white;border-radius:50%;box-shadow:0 5px 16px #4d2cbd48;border:4px solid white;margin-top:-24px}
+dialog{border:0;margin:auto auto 0;max-height:91dvh;border-radius:25px 25px 0 0;padding:20px 21px calc(24px + env(safe-area-inset-bottom));width:min(100%,490px);max-width:100%;color:inherit}dialog::backdrop{background:#15112c77}body:has(dialog[open]){overflow:hidden}label{display:block;font-size:14px;font-weight:700;margin-top:14px}input,select{font-size:16px;font-weight:400;border:1px solid #d9d8e6;background:#fafafd;padding:12px;border-radius:12px;width:100%;height:50px;margin-top:6px;display:block}input[type=date],input[type=month]{appearance:none}p,.note{color:var(--sub);line-height:1.5;font-size:14px}.primary,.secondary{width:100%;padding:13px;margin-top:14px;background:var(--p);color:white}.secondary{color:var(--p);background:#efecff}.danger,#warn,.error{color:#b32a42}.danger{margin:8px auto 0}.item{padding:14px 0;overflow-wrap:anywhere}.item span{color:var(--sub)}.empty{text-align:center;padding:26px 14px}.empty svg{color:var(--p);margin-bottom:9px}.item b{text-align:right}.summary{padding:18px;margin:14px 0}.chart{background:#ebeaf4;margin-top:8px;height:9px;border-radius:5px;overflow:hidden}.chart div{height:100%;border-radius:5px}.foot{font-size:12px;text-align:center;margin:15px auto;color:var(--sub)}aside{position:fixed;bottom:108px;text-align:center;left:50%;transform:translateX(-50%);padding:12px 18px;border-radius:17px;color:white;background:#232138;width:max-content;max-width:90%;z-index:3}aside:empty{display:none}section{overflow-wrap:anywhere}.onlydesk{display:none}
+@media(max-width:359px){.wrap{padding:0 12px}.brand{font-size:18px}.row{padding:14px 9px;gap:7px}.badge{width:36px;height:36px}.row b{font-size:14px}.top{background-size:80% auto}.lower{padding:14px}.tabs button{font-size:12px}}
+@media(min-width:600px){dialog{margin:auto;border-radius:25px}.wrap{max-width:530px}}
+@media(min-width:900px){.wrap{max-width:1030px;padding:0 34px}header{padding:24px 0;background:white;border-bottom:1px solid var(--bd)}.brand{font-size:24px}#body{display:grid;grid-template-columns:42% 1fr;gap:36px}#body>*{min-width:0}#period{margin:30px 0 22px;justify-content:flex-start}.heading{margin:0 0 20px}.top{padding:31px 25px}.lower{padding:24px}.row{padding:19px}.onlydesk{display:flex}.tabs{margin-bottom:18px}nav{top:17px;bottom:auto;left:50%;transform:translateX(-50%);width:290px;border:none}nav button{flex-direction:row;font-size:15px;width:auto;height:45px;gap:7px}nav .active{background:#f2efff}#add{display:none}}
+details{margin:8px 0;color:var(--p);font-size:14px}summary{cursor:pointer;padding:6px 0;font-weight:700}details label{min-width:0;color:#29284a}.foot{min-height:44px}.row .right{min-width:0}.pill{overflow-wrap:anywhere}.lower .line>div{min-width:0}.top{background-size:min(84%,345px) auto;background-position:right bottom}.top:before{content:"";background:linear-gradient(90deg,#4e36c9aa,transparent 72%);position:absolute;inset:0;pointer-events:none}.top>*{position:relative}#sheet p button{font-size:inherit}
+[hidden]{display:none!important}fieldset{padding:0;margin:0;border:0;min-width:0}
+.savebar{margin:0 0 12px;gap:4px}.savebar small,#draftstate{color:#506079;font-size:12px}#manual{background:#ebe7ff;color:#5233ca;padding:0 13px;font-size:13px;min-height:42px}
+.draft{margin:0 0 12px;overflow-wrap:anywhere}.link{display:inline;min-height:0;color:#5637ca;padding:0}.estimate{margin-top:15px;display:flex;flex-wrap:wrap;justify-content:space-between;padding:14px;border-radius:14px;background:#e3f8ef;color:#15634c;gap:6px}.note,.demo{font-size:13px}#draftstate{display:block;margin-top:14px}.kind{margin:12px 0}.kind button{min-height:44px}
+.discountbar{width:100%;margin-top:12px;background:#efecff;color:var(--p);padding:13px 16px;justify-content:space-between;flex-wrap:wrap}.discountbar strong{display:flex;align-items:center;gap:5px}
+#discountBlock{background:#f7f7fc;border-radius:16px;padding:16px;margin-top:16px}#discountBlock h3{color:var(--p);margin:0}#sheet .row{overflow-wrap:anywhere}#sheet .row>div{min-width:0;flex:1}
+#alerts{background:white;border:1px solid var(--bd);color:var(--p);padding:0 10px;position:relative}#alerts.on:after{content:'';position:absolute;right:7px;top:7px;background:#15966b;border:2px solid white;width:8px;height:8px;border-radius:50%}
+#payday button{display:flex;text-align:left;justify-content:start;background:#e3f8ef;color:#15634c;width:100%;padding:14px;gap:12px;margin-bottom:12px}#payday small{display:block;margin-top:3px;font-weight:400}#payday svg{flex-shrink:0}.delivery{color:#5637ca;background:#efecff;padding:14px;border-radius:14px;line-height:1.45;font-size:14px}
+@media(max-width:400px){.savebar small{max-width:94px;line-height:1.25}#manual{padding:0 9px}}
+#entrance{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:calc(18px + env(safe-area-inset-top)) 16px calc(18px + env(safe-area-inset-bottom));background:radial-gradient(ellipse at 50% 0%,#e6dfff,transparent 65%),#f7f7fc}
+#access{width:min(100%,410px);padding:24px clamp(18px,5vw,32px);border-radius:28px;background:white;box-shadow:0 14px 50px #37286912}
+#access img,#intro img,.brand img{display:block;clip-path:inset(1% round 15%);margin:auto}
+#intro img{width:min(60vw,215px);height:auto}
+#access h1{font-size:26px;letter-spacing:-.9px;margin:16px 0 20px;text-align:center}
+#access p,#previous{font-size:14px;line-height:1.4;color:#605e77;margin:12px 0 0}
+#previous{background:#f2efff;padding:12px;border-radius:12px;color:#453496}
+#feedback{color:#ac2840;font-size:14px;margin-top:10px}
+#toggleMode{color:var(--p);width:100%;margin-top:4px}
+#access .localInfo{text-align:center;font-size:13px;padding-top:14px;border-top:1px solid var(--bd);margin-top:4px}
+.secret{position:relative}.secret input{padding-right:84px}#showPass{position:absolute;right:2px;top:3px;font-size:14px;color:var(--p)}
+#login button:disabled{opacity:.55}#login input:focus{outline:2px solid var(--p)}
+@media(prefers-reduced-motion:no-preference){#intro img,#access{animation:arrive .32s ease-out}@keyframes arrive{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}}
+.hourBtn{width:100%;color:var(--p);background:white;border:1px solid var(--bd);margin-top:10px;min-height:48px;font-size:15px}
+#workTime,.rateDetail{background:#f6f4ff;border-radius:18px;padding:15px;margin:16px 0}
+#workTime h3,.rateDetail h3{color:#5031bf;margin:0;font-size:17px}
+#workTime label{min-width:0;flex:1}#workTime input,#workTime select{background:white}
+#workTime .line{align-items:end}#workTime .item,.rateDetail .item{align-items:center;font-size:14px;gap:10px}
+#workTime .item b,.rateDetail .item b{flex-shrink:0;max-width:55%}
+.scale{border-top:1px solid #dad4f3;margin-top:14px;padding-top:14px;color:#45445d;font-size:14px;line-height:1.5}
+.scale p,#workTime .note,.rateDetail .note{font-size:14px;margin:7px 0;line-height:1.4}
+.scale a,.average{color:#5335ba}
+#quick .primary{margin-bottom:6px}.average{font-size:14px;margin:7px 0 0}
+.toolgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:14px;gap:8px}
+.tooltile{flex-direction:column;gap:6px;border:1px solid var(--bd);background:white;padding:11px 2px;font-size:14px;letter-spacing:-.25px;box-shadow:0 2px 5px #160c4005}
+.tooltile svg{color:var(--p)}.tooltile:nth-child(3) svg,.tooltile:nth-child(6) svg{color:#168661}
+.tooltile:hover,.tooltile:focus-visible{background:#efecff}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:end}
+.pair label,.pair input,.pair button{min-width:0;margin-top:6px}
+.pair input[type=month]{appearance:none;font-size:15px;padding:9px}
+.panel8{background:#f7f6ff;padding:16px;border-radius:18px;margin-top:15px;overflow-wrap:anywhere}
+.panel8 h3,.months8 b{margin:0 0 12px;color:#453794;line-height:1.35}
+.panel8 .line{gap:8px;flex-wrap:wrap;font-size:14px}.panel8 .item{padding:9px 0}
+.panel8 p{margin:9px 0;font-size:14px}.track8{margin:8px 0 12px;height:9px;border-radius:9px;background:#e5e1f9;overflow:hidden}
+.track8 i{display:block;height:100%;background:#7757e9;border-radius:9px}.track8:first-of-type i{background:#aa9ddd}
+.diff,.legal8{font-size:14px;color:#5335ba}.demoHint{border-radius:10px;padding:10px;background:#fff0d9;color:#804609;font-size:14px}
+.months8 b{margin:0;text-transform:capitalize}.months8 button{color:var(--p)}
+.week8{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
+.week8 b{padding:10px 0;font-size:13px;color:#62617a}
+.week8 button{padding:0;min-height:38px;font-size:15px;border-radius:11px;background:#f8f8fc}
+.week8 button.settled8{background:#d8f8ed;color:#106044}
+.week8 button.waiting8{background:#ffeddb;color:#864600}
+.week8 button.today8{box-shadow:inset 0 0 0 2px var(--p)}
+.week8 button[aria-pressed=true]{background:var(--p);color:white}
+.legend8{display:flex;flex-wrap:wrap;gap:12px;font-size:13px;color:#995213}.legend8 span+span{color:#106044}
+#day8 h3{font-size:16px}#day8 .line{flex-wrap:wrap;font-size:14px}
+.upload8{display:flex;position:relative;overflow:hidden;align-items:center;justify-content:center;gap:10px;background:#f4f1ff;border:1.5px dashed #9b89ed;color:#5236bd;border-radius:17px;padding:20px;font-size:16px}
+.upload8:focus-within{outline:3px solid #8b83ff}.upload8 input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;margin:0}
+#progress8,#sacSheet p,#review8 p{font-size:14px;line-height:1.45}
+@media(max-width:359px){.toolgrid{gap:5px}.tooltile{font-size:13px}.pair{gap:5px}.pair input{padding:8px}.week8{gap:2px}}
+
+.budget-card{background:#fff;border:1px solid var(--bd);border-radius:21px;margin-top:14px;padding:15px;box-shadow:0 3px 12px #36347a08}
+.budget-card h2{font-size:18px;margin:0}.budget-card .budget-link{color:var(--p);font-size:14px;min-height:44px;padding:0 3px}
+.budget-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}
+.budget-grid>div{background:#eaf8f0;border-radius:12px;padding:11px 9px;min-width:0}
+.budget-grid small{display:block;font-size:13px;line-height:1.3;color:#315d4e}.budget-grid strong{display:block;overflow-wrap:anywhere;font-size:clamp(17px,4.4vw,22px);margin-top:6px;color:#14654b}.budget-grid .negative{color:#b62946}
+.budget-card .item{font-size:14px;padding:9px 0}.budget-card p{font-size:13px;color:var(--sub);line-height:1.4;margin:9px 0}.budget-add{margin-top:8px}
+.expense-row .expense-badge{background:#ffeddc;color:#9c531d}.expense-list{margin-top:13px}
+.expense-check{display:flex;align-items:center;gap:9px}.expense-check input{width:20px;height:20px;min-height:20px;accent-color:var(--p);margin:0}
+.expense-day{position:relative}.expense-day:after{content:"";position:absolute;width:6px;height:6px;background:#ba6228;border-radius:50%;bottom:4px;right:5px}
+.legend8 .expense-legend{color:#a64b1e}.expense-calendar-heading{margin-top:18px}
+@media(max-width:359px){.budget-card{padding:12px}.budget-grid{grid-template-columns:1fr}}
+
+.brand-tagline{font-size:14px;text-align:center;color:#686980;margin:8px 0 12px}
+.balance-kpis{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.balance-kpis>div{border:1px solid var(--bd);border-radius:12px;padding:9px;min-width:0}
+.balance-kpis small,.formula{display:block;font-size:12px;color:var(--sub);line-height:1.4}
+.balance-kpis b{display:block;font-size:17px;overflow-wrap:anywhere;margin-top:4px}
+.budget-grid .formula{font-size:11px;margin-top:5px;overflow-wrap:anywhere}
+.stackbar{display:flex;overflow:hidden;height:16px;border-radius:8px;margin:14px 0;background:#f0eff8}.stackbar i{height:100%}
+.cat-dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px}
+.limitbar,.historybar{height:8px;background:#eae9f4;border-radius:5px;overflow:hidden;margin:7px 0}.limitbar i,.historybar i{display:block;height:100%;background:#168661;border-radius:5px}.limitbar i.over,.historybar.out i{background:#d17737}
+.over-text{color:#b62946;font-weight:700}.incomeLegend{color:#168661}.history-month h3{margin-bottom:8px}
+@media(max-width:359px){.balance-kpis{grid-template-columns:1fr}}
+</style>
+<body>
+<section id="entrance" aria-label="Acceso a MiBalance">
+<div id="intro"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0ODAgNDgwIiByb2xlPSJpbWciPjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDI9IjEiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjNDkzMmJiIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjN2Y1Y2YxIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjQ4MCIgaGVpZ2h0PSI0ODAiIHJ4PSIxMDYiIGZpbGw9InVybCgjZykiLz48cmVjdCB4PSIxMzEiIHk9IjgwIiB3aWR0aD0iMjE4IiBoZWlnaHQ9IjIxOCIgcng9IjYxIiBmaWxsPSIjZmZmZmZmIiBvcGFjaXR5PSIuMTQiLz48cGF0aCBkPSJNMTY5IDIzM2w1Ni01NyA0MCA0NSA1Ni05MG0tNDMgMGg0M3Y0MyIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjE5IiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48Y2lyY2xlIGN4PSIyOTgiIGN5PSIyNTIiIHI9IjE2IiBmaWxsPSIjODhmZmQ2Ii8+PHRleHQgeD0iMjQwIiB5PSIzODUiIGZpbGw9IiNmZmYiIGZvbnQtc2l6ZT0iNjIiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXdlaWdodD0iNzAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5NaUJhbGFuY2U8L3RleHQ+PC9zdmc+" width="210" height="210" alt="MiBalance"></div>
+<div id="access" hidden>
+<img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0ODAgNDgwIiByb2xlPSJpbWciPjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDI9IjEiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjNDkzMmJiIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjN2Y1Y2YxIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjQ4MCIgaGVpZ2h0PSI0ODAiIHJ4PSIxMDYiIGZpbGw9InVybCgjZykiLz48cmVjdCB4PSIxMzEiIHk9IjgwIiB3aWR0aD0iMjE4IiBoZWlnaHQ9IjIxOCIgcng9IjYxIiBmaWxsPSIjZmZmZmZmIiBvcGFjaXR5PSIuMTQiLz48cGF0aCBkPSJNMTY5IDIzM2w1Ni01NyA0MCA0NSA1Ni05MG0tNDMgMGg0M3Y0MyIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjE5IiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48Y2lyY2xlIGN4PSIyOTgiIGN5PSIyNTIiIHI9IjE2IiBmaWxsPSIjODhmZmQ2Ii8+PHRleHQgeD0iMjQwIiB5PSIzODUiIGZpbGw9IiNmZmYiIGZvbnQtc2l6ZT0iNjIiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXdlaWdodD0iNzAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5NaUJhbGFuY2U8L3RleHQ+PC9zdmc+" alt="MiBalance" width="160" height="160">
+<p class="brand-tagline">Lo que ganás, lo que gastás y lo que te queda.</p><h1 id="welcome">Iniciar sesión</h1>
+<form id="login">
+<label>Correo electrónico<input id="mail" type="email" autocomplete="username" placeholder="nombre@gmail.com" maxlength="254" autocapitalize="none" spellcheck="false" required></label>
+<label for="pass">Contraseña de la app</label>
+<div class="secret"><input id="pass" type="password" autocomplete="current-password" required><button type="button" id="showPass">Mostrar</button></div>
+<div id="more" hidden>
+<label>Repetí la contraseña<input type="password" id="again" autocomplete="new-password"></label>
+<p>Elegí una contraseña distinta a la de tu correo. Guardala bien, porque no podemos recuperarla.</p>
+</div>
+<div id="previous" hidden></div><details id="restoreBox"><summary>Recuperar una copia cifrada</summary><label>Archivo de MiBalance<input id="restoreFile" type="file" accept=".json,application/json"></label><p>Usá el mismo correo y contraseña con los que creaste la copia. No sustituirá datos que ya estén en este navegador.</p></details>
+<div id="feedback" role="alert"></div>
+<button id="enter" class="primary">Ingresar</button>
+<button type="button" id="toggleMode">Crear usuario</button>
+</form>
+<p class="localInfo">Tus datos se guardan cifrados en este navegador. Podés activar una copia privada en Ajustes.</p>
+</div>
+</section>
+<div id="workspace" hidden>
+<header><div class="line wrap"><div class="brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiB2aWV3Qm94PSIwIDAgNDAgNDAiPjxyZWN0IHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgZmlsbD0iIzYyNDRlZCIvPjxwYXRoIGQ9Ik0xMCAyNmw4LTkgNSA1IDgtMTFtLTggMGg4djgiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iMy4yIiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48Y2lyY2xlIGN4PSIyOSIgY3k9IjI5IiByPSIzIiBmaWxsPSIjODhmZmQ2Ii8+PC9zdmc+Cg==" width="40" height="40" alt="">MiBalance</div><div class="line"><button id="mode"></button><button id="settings" aria-label="Ajustes"></button></div></div></header>
+<main class="wrap"><div id="warn" role="alert"></div><div id="period" class="line"><button id="prev" aria-label="Mes anterior"></button><button id="month"></button><button id="next" aria-label="Mes siguiente"></button></div><div class="line savebar"><button id="alerts" aria-label="Avisos de cobro"></button><small id="saved" role="status"></small><button id="manual">Guardar cambios</button></div><div id="payday"></div><div id="drafts"></div><div id="body"></div></main>
+<nav><div class="line"><button id="home"></button><button id="add" aria-label="Agregar trabajo"></button><button id="stats"></button></div></nav>
+<dialog><div class="line"><h2 id="title"></h2><button id="close" aria-label="Cerrar"></button></div><section id="sheet"></section></dialog><aside role="status"></aside>
+</div><script>window.openPayroll=function(vault){
+const $=s=>document.getElementById(s),dlg=document.querySelector('dialog')
+const paths={
+ home:'M3 10L12 3l9 7v10H15v-7H9v7H3Z',stats:'M4 20V10h3v10ZM11 20V4h3v16ZM18 20v-7h3v7Z',
+ plus:'M12 4v16M4 12h16',close:'M5 5l14 14M5 19L19 5',prev:'M15 6l-6 6 6 6',next:'M9 6l6 6-6 6',down:'M6 9l6 6 6-6',
+ settings:'M4 6h9m5 0h2M4 12h2m5 0h9M4 18h10m5 0h1M13 6a2.5 2.5 0 1 0 5 0 2.5 2.5 0 1 0-5 0M6 12a2.5 2.5 0 1 0 5 0 2.5 2.5 0 1 0-5 0M14 18a2.5 2.5 0 1 0 5 0 2.5 2.5 0 1 0-5 0',
+ eye:'M2 12Q12-3 22 12Q12 27 2 12ZM9 12a3 3 0 1 0 6 0 3 3 0 1 0-6 0',off:'M3 3l18 18M6 6Q4 7 2 12Q8 21 16 18M10 5Q16 3 22 12L19 16',
+ ice:'M5 11a3 3 0 0 1 1-5 6 6 0 0 1 12 0 3 3 0 0 1 1 5ZM7 11l5 11 5-11M8 15l5-4',
+ book:'M2 5q5-2 10 1 5-3 10-1v14q-5-2-10 1-5-3-10-1ZM12 6v14',
+ ball:'M2 12a10 10 0 1 0 20 0 10 10 0 1 0-20 0M12 7l5 4-2 5H9l-2-5ZM12 7V2M7 11L3 9M17 11l4-2M9 16l-3 4m9-4 3 4',
+ tool:'M13 4a6 6 0 0 0-3 7L3 18q-2 4 3 3l7-7a6 6 0 0 0 8-7l-4 4-4-4 4-4q-2-1-4 1Z',
+ work:'M3 7h18v14H3ZM8 7V3h8v4M3 12q9 4 18 0M12 12v4',code:'M7 6l-5 6 5 6M17 6l5 6-5 6M14 3l-4 18'}
+function icon(id,w=22){return '<svg width="'+w+'" height="'+w+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="'+paths[id]+'"/></svg>'}
+const cats=[['Heladería','ice','#9654cb','#f3e8ff'],['Arbitraje','ball','#19855f','#def8ed'],['Docencia','book','#4072d9','#e4efff'],['Herrería','tool','#b66319','#ffeddc'],['Programación','code','#6843db','#eeeaff'],['Otro trabajo','work','#a64267','#fbe6ef']]
+function badge(i){let [,id,col,bg]=cats[i];return '<span class="badge" style="color:'+col+';background:'+bg+'">'+icon(id,24)+'</span>'}
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const pad=n=>('0'+n).slice(-2),iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()),today=()=>iso(new Date()),now=()=>today().slice(0,7)
+const uid=()=>crypto.randomUUID(),date=d=>new Date(d+'T12:00:00'),short=d=>date(d).toLocaleDateString('es-AR',{day:'numeric',month:'short'}).replace('.','')
+function parseMoney(raw){let s=raw.trim();if(/^\d{1,3}(\.\d{3})+(,\d{1,2})?$/.test(s))s=s.replaceAll('.','');if(!/^\d{1,10}([,.]\d{1,2})?$/.test(s))return NaN;let [a,b='']=s.split(/[,.]/);return +a*100+Number(b.padEnd(2,'0'))}
+const fmt=n=>'$ '+(n/100).toLocaleString('es-AR',{minimumFractionDigits:n%100?2:0,maximumFractionDigits:2}),raw=n=>String(n/100).replace('.',',')
+const paid=j=>j.pay.reduce((s,p)=>s+p.n,0),due=j=>j.sum-paid(j),sum=(list,fn)=>list.reduce((s,j)=>s+fn(j),0)
+function samples(){return [['Sueldo heladería',0,520000,520000,5],['Partido de liga',1,65000,0,28],['Suplencia de Historia',2,180000,0,30],['Reparación de reja',3,160000,60000,25]].map(([name,cat,n,p,day])=>{let d=date(now()+'-01');d.setMonth(d.getMonth()+1,0);let when=now()+'-'+pad(Math.min(day,d.getDate()));return {id:uid(),name,cat,sum:n*100,when,pay:p?[{n:p*100,day:when>today()?today():when}]:[]}})}
+const fresh=()=>({demo:true,test:samples(),real:[],hide:false})
+let db,period=now(),tab=0,filter=0,timer,last=null
+function warn(msg='No se pudo guardar. Revisá el espacio y los permisos de este navegador antes de salir.'){
+ $('warn').textContent=msg;$('saved').textContent='Sin guardar'
+}
+db=vault.data||{...fresh(),demo:false}
+if(db.view){period=db.view.period;tab=db.view.tab;filter=db.view.filter}
+db.drafts??={}
+db.expenses??={demo:[],real:[]}
+db.budgets??={demo:{},real:{}}
+let pending=Promise.resolve(true),revision=0
+function save(){
+ db.view={period,tab,filter}
+ if(last===JSON.stringify(db))return pending
+ db.saved=Date.now()
+ const value=JSON.stringify(db),seq=++revision
+ last=value
+ $('saved').textContent='Guardando…'
+ pending=vault.save(value).then(()=>{
+  if(seq===revision){
+   $('warn').textContent=''
+   $('saved').textContent='Guardado · '+new Date(db.saved).toLocaleTimeString('es-AR',{hour:'2-digit',minute:'2-digit'})
+  }
+  return true
+ }).catch(e=>{
+  if(seq===revision){
+   last=null
+   warn(e.message==='stale'?'Otra pestaña cambió tus datos. Recargá para verlos.':undefined)
+  }
+  return false
+ })
+ return pending
+}
+async function logout(){
+ if(await save()){location.reload();return}
+ openSheet('Cambios sin guardar','<p>Si salís ahora se perderán los últimos cambios.</p>'+btn('close','Volver')+btn('leave','Salir sin guardar','danger'))
+}
+function draftKey(j){return (db.demo?'ejemplo':'real')+'-'+(j?.id||'nuevo')}
+function stash(j,f){
+ db.drafts[draftKey(j)]={...Object.fromEntries(Array.from(f.elements).filter(e=>e.name).map(e=>[e.name,e.value])),hours:$('qty').value,price:$('rate').value,expanded:dlg.querySelector('details').open}
+ let status=$('draftstate');status.textContent='Guardando…';save().then(ok=>status.textContent=ok?'Borrador guardado en este dispositivo':'No se pudo guardar el borrador')
+}
+function drafts(){
+ let entries=[undefined,...jobs()].filter(j=>db.drafts[draftKey(j)])
+ return entries.map(j=>btn('resume'+(j?.id||''),'Retomar borrador · '+esc(db.drafts[draftKey(j)].name||j?.name||'Nuevo trabajo'),'secondary draft')).join('')
+}
+function closeEditor(){dlg.close();render()}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')save()})
+window.addEventListener('pagehide',()=>save())
+dlg.addEventListener('cancel',()=>render())
+const jobs=()=>db.demo?db.test:db.real,amount=n=>db.hide?'$ ••••':fmt(n)
+function toast(t){let a=document.querySelector('aside');a.textContent=t;clearTimeout(timer);timer=setTimeout(()=>a.textContent='',2700)}
+function finish(t){dlg.close();render();if(t)pending.then(ok=>toast(ok?t:'Cambios sin guardar'))}
+function openSheet(t,body){$('title').textContent=t;$('sheet').innerHTML=body;if(!dlg.open)dlg.showModal();dlg.scrollTop=0}
+function btn(action,label,cls='primary'){return '<button type="button" class="'+cls+'" data-act="'+action+'">'+label+'</button>'}
+function item(l,r){return '<div class="line item"><span>'+l+'</span><b>'+r+'</b></div>'}
+function render(){
+ showToday();refreshPush()
+ save();$('drafts').innerHTML=drafts()
+ let caption=date(period+'-01').toLocaleDateString('es-AR',{month:'long',year:'numeric'}).replace(' de ',' ')
+ $('month').innerHTML=caption[0].toUpperCase()+caption.slice(1)+icon('down',16)
+ $('mode').textContent=db.demo?'Ejemplo':'Mis datos'
+ $('home').className=tab?'':'active';$('stats').className=tab?'active':''
+ let list=jobs().filter(j=>j.when.startsWith(period)).sort((a,b)=>Number(!due(a))-Number(!due(b))||a.when.localeCompare(b.when)),total=sum(list,j=>j.sum),got=sum(list,paid),pct=total?Math.round(got/total*100):0
+ let left='<div><div class="hero"><div class="top"><button data-act="hide" class="eye" aria-label="'+(db.hide?'Mostrar':'Ocultar')+' importes">Ingresos previstos '+icon(db.hide?'off':'eye',19)+'</button><div class="big" style="font-size:'+(amount(total).length>12?'clamp(21px,6vw,28px)':'')+'">'+amount(total)+'</div><small>Pesos argentinos · ARS</small></div><div class="lower"><div class="line"><div><small><i class="dot"></i>Cobrado de estos trabajos</small><strong>'+amount(got)+'</strong></div><div><small><i class="dot orange"></i>Por cobrar</small><strong>'+amount(total-got)+'</strong></div></div><div class="bar" role="img" aria-label="'+pct+'% cobrado"><i style="width:'+pct+'%"></i></div></div></div>'+expenseOverview(period,total,got)+toolsGrid()+btn('deductions','<span>Descuentos</span><strong>'+amount(sum(list,deduction))+icon('next',16)+'</strong>','discountbar')+btn('quickRate',icon('book',20)+' ¿Cuánto vale mi hora?','hourBtn')+btn('new',icon('plus')+' Agregar trabajo','primary onlydesk')+(db.demo?btn('switch','Usar mis datos','secondary onlydesk'):'')+'</div>'
+ let filtered=list.filter(j=>filter===0||(filter===1?due(j)>0:!due(j)))
+ let rows=filtered.map(j=>{
+ let done=!due(j),partial=paid(j)>0&&!done,late=!done&&j.when<today()
+ return '<button class="row" data-id="'+j.id+'">'+badge(j.cat)+'<div><b>'+esc(j.name)+'</b><small>'+short(j.when)+' · '+esc(actName(j))+(j.salary?' · En blanco':'')+'</small></div><div class="right"><b>'+amount(j.sum)+'</b><span class="pill '+(done?'done':partial?'partial':late?'late':'')+'">'+(done?'Cobrado':partial?(db.hide?'Parcial':'Faltan '+fmt(due(j))):late?'Vencido':'Pendiente')+'</span></div></button>'}).join('')
+ let empty='<div class="empty">'+icon('work',34)+'<h3>'+(!list.length?'Sin trabajos este mes':filter===1?'No hay saldos pendientes':'Todavía no hay cobros completos')+'</h3>'+(!list.length?btn('new','Agregar trabajo'):btn('all','Ver todos','secondary'))+'</div>'
+ let right='<div><div class="line heading"><h2>Mis trabajos</h2><span>'+list.length+(list.length===1?' registro':' registros')+'</span></div><div class="tabs">'+['Todos','Por cobrar','Cobrados'].map((t,i)=>'<button data-f="'+i+'" aria-pressed="'+(filter===i)+'" class="'+(filter===i?'on':'')+'">'+t+'</button>').join('')+'</div><div class="card">'+(rows||empty)+'</div>'
+ if(tab){
+ let stats=[...new Set(list.map(actName))].map(name=>{let group=list.filter(j=>actName(j)===name),i=group[0].cat,col=cats[i][2],n=sum(group,j=>j.sum);return n?'<div class="item"><div class="line">'+badge(i)+'<b style="flex:1;text-align:left">'+esc(name)+'</b><b>'+amount(n)+'</b></div><div class="chart"><div style="background:'+col+';width:'+n/total*100+'%"></div></div><p style="margin-bottom:0">'+amount(sum(group,due))+' por cobrar</p>'+averageRate(group)+'</div>':''}).join('')
+ right='<div><div class="line heading"><h2>Resumen por actividad</h2><span>'+pct+'% cobrado</span></div><div class="card summary">'+(stats||empty)+'</div><p>Los trabajos se agrupan por fecha prevista de cobro. Los pagos parciales se cuentan dentro de ese mismo mes.</p>'}
+ $('body').innerHTML=left+right+(db.demo?btn('switch','Estás viendo ejemplos · Usar mis datos','foot'):'<p class="foot">Datos de este navegador</p>')+'</div>'
+}
+function form(t,fields,label,fn){openSheet(t,'<form>'+fields+'<div class="error" role="alert"></div><button class="primary">'+label+'</button></form>');let f=dlg.querySelector('form');f.onsubmit=e=>{e.preventDefault();let msg=fn(Object.fromEntries(new FormData(f)));if(msg)f.querySelector('.error').textContent=msg}}
+const money=(name,label,value='')=>'<label>'+label+'<input required inputmode="decimal" name="'+name+'" placeholder="Ej. 45.000" value="'+value+'"></label>'
+const day=(name,label,v)=>'<label>'+label+'<input required type="date" min="1900-01-01" max="9999-12-31" name="'+name+'" value="'+v+'"></label>'
+function settings(){openSheet('Ajustes','<p style="overflow-wrap:anywhere">'+esc(vault.email)+'</p>'+btn('dataSync','Copias y sincronización','secondary')+btn('alerts','Avisos de cobro y gastos','secondary')+'<p>MiBalance · Versión de prueba</p>'+btn('switch',db.demo?'Pasar a mis datos':'Cambiar a ejemplos')+btn('backup','Descargar mis trabajos en CSV','secondary')+'<p>El archivo incluye todos los meses de tus datos reales. Guardalo en un lugar privado. Tus importes permanecen en el navegador y, si la activaste, en tu copia cifrada.</p>'+btn('logout','Cerrar sesión','danger'))}
+function dataSync(){
+ openSheet('Copias y sincronización','<p>Tu perfil usa cifrado local. La copia en nube guarda solo datos cifrados ligados a tu acceso privado a MiBalance. En otro dispositivo ingresá con el mismo correo y contraseña de la app.</p><div class="panel8"><b>'+esc(vault.syncStatus())+'</b></div>'+
+ (vault.cloudEnabled()?btn('syncRetry','Sincronizar ahora')+btn('syncDisable','Pausar sincronización','secondary'):btn('syncEnable','Activar copia cifrada en nube'))+
+ btn('syncExport','Descargar copia cifrada','secondary')+'<p class="note">La copia incluye tus trabajos, gastos, presupuestos y metas. No compartas tu contraseña ni el archivo. Si hay dos versiones distintas, MiBalance no pisa tus datos.</p>'+btn('settings','Volver a ajustes','secondary'))
+}
+async function syncAction(action){
+ if(action==='syncDisable'){vault.disableCloud();return dataSync()}
+ if(action==='syncExport'){await save();try{await vault.exportBackup();toast('Copia cifrada descargada')}catch{toast('No fue posible descargar la copia')}return}
+ await save()
+ let ok=await (action==='syncEnable'?vault.enableCloud():vault.retryCloud())
+ dataSync();toast(ok?'Copia sincronizada':'Revisá el estado de la copia')
+}
+function exportTime(j){
+ const t=j.salary?.time
+ if(!t?.minutes)return ['','']
+ const minutes=t.minutes+(t.extra||0)
+ return [String(minutes),raw(perHour(j.sum,minutes))]
+}
+function backup(){
+ if(!db.real.length)return openSheet('Sin datos reales','<p>Cuando agregues trabajos en Mis datos podrás descargar el listado completo.</p>'+btn('switch','Ver opciones'))
+ let csv=[['Trabajo','Actividad','Empleador','Mes trabajado','Tipo de base','Base','Adicionales','Descuentos','Motivo','Fecha prevista','Total ARS','Cobrado ARS','Pendiente ARS','Minutos totales','Neto por hora ARS'],...db.real.map(j=>[j.name,actName(j),j.salary?.company||'',j.salary?.earned||'',j.salary?(j.salary.combined?'Bruto':'Básico'):'',raw(j.salary?.gross??(j.sum+deduction(j))),raw(j.salary?.bonus||0),raw(deduction(j)),j.reason||'',j.when,raw(j.sum),raw(paid(j)),raw(due(j)),...exportTime(j)])].map(row=>row.map(v=>'"'+(/^[=+@-]/.test(v)?"'":"")+v.replaceAll('"','""')+'"').join(';')).join('\r\n')
+ let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8'}));a.download='Mis-trabajos-'+today()+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
+}
+function deduction(j){return j?.salary?.discount??j?.discount??0}
+function deductions(){
+ let list=jobs().filter(j=>j.when.startsWith(period)).sort((a,b)=>deduction(b)-deduction(a))
+ openSheet('Descuentos',item(esc($('month').textContent),amount(sum(list,deduction)))+
+ (list.length?'<p>El total previsto ya incluye estos descuentos. Elegí un trabajo para editar el monto y el motivo.</p><div class="card">'+list.map(j=>btn('deduct'+j.id,badge(j.cat)+'<div><b>'+esc(j.name)+'</b><small>'+esc(j.reason||actName(j))+'</small></div><b>'+(deduction(j)?amount(deduction(j)):'Agregar')+'</b>','row')).join('')+'</div>':'<p>Agregá un trabajo para cargar sus descuentos.</p>'+btn('new','Agregar trabajo')))
+}
+function settle(j){
+ form('Ya me pagaron','<h3>'+esc(j.name)+'</h3>'+item('Ya cobrado',fmt(paid(j)))+item('Saldo a registrar',fmt(due(j)))+day('day','Fecha de pago',today()),'Confirmar cobro total',v=>{
+ if(v.day>today())return 'La fecha de pago no puede ser futura.'
+ if(!due(j))return 'Ya está cobrado.'
+ j.pay.push({n:due(j),day:v.day});filter=0;finish('¡Cobrado por completo!')})
+ $('sheet').insertAdjacentHTML('beforeend',btn('pay','Registrar solo una parte','secondary'))
+}
+function fields(v){
+ let gross=parseMoney(v.kind==='salary'?v.gross:v.sum),bonus=v.kind==='salary'?parseMoney(v.bonus||'0'):0,discount=parseMoney(v.discount||'0')
+ if(!(gross>0&&bonus>=0&&discount>=0&&gross+bonus>discount&&gross+bonus-discount<1e12))return null
+ return {gross,bonus,discount,net:gross+bonus-discount}
+}
+const actName=j=>j.sector||cats[j.cat][0]
+function payrollInfo(j){
+ if(!j.salary)return deduction(j)?item('Importe original',fmt(j.sum+deduction(j)))+item('Descuentos','− '+fmt(deduction(j))):''
+ let p=j.salary
+ return '<h3>Empleo en blanco</h3>'+item('Empleador',esc(p.company))+item('Mes trabajado',p.earned?monthLabel(p.earned):'Sin indicar')+item(p.combined?'Bruto':'Sueldo base',fmt(p.gross))+item('Adicionales','+ '+fmt(p.bonus))+item('Descuentos','− '+fmt(p.discount))
+}
+function copySalary(j){
+ let d=date(j.when.slice(0,7)+'-01')
+ d.setMonth(d.getMonth()+2,0)
+ let when=iso(d).slice(0,8)+pad(Math.min(d.getDate(),Number(j.when.slice(-2))))
+ if(jobs().some(x=>x.salary&&x.when.slice(0,7)===when.slice(0,7)&&x.name===j.name&&x.salary.company===j.salary.company))
+  return openSheet('Ya existe ese sueldo','<p>Ya hay una ficha para ese trabajo y empleador en el mes siguiente. Revisala antes de agregar otro registro.</p>'+btn('back','Volver'))
+ if(db.drafts[draftKey()])return openSheet('Hay un borrador abierto','<p>Guardalo o descartalo antes de copiar otro sueldo.</p>'+btn('resume','Retomar borrador'))
+ edit(null,{...j,when,salary:{...j.salary,earned:offset(earned(j),1)}})
+}
+const unitLabel={module:'módulo',chair:'hora cátedra'}
+const rateKeys=['periodType','teachingUnit','weekly','sessions','duration','worked','prep']
+const pbaRef='<div class="scale"><b>Secundaria · Provincia de Buenos Aires</b><p>Noviembre de 2026 · Básico mensual por un módulo semanal: <strong>$ 37.067,50</strong>. Sin adicionales ni descuentos. Referencia histórica, no se suma a tu sueldo.</p><p id="refTotal"></p><a href="https://www.gba.gob.ar/node/50792" target="_blank" rel="noopener noreferrer">Escalas provinciales</a> · <a href="https://suteba-brown.blogspot.com/2024/03/conceptos-de-nuestro-salario-docente.html?m=0" target="_blank" rel="noopener noreferrer">Valor del módulo</a></div>'
+function perHour(net,minutes){return Math.round(net*60/minutes)}
+function clock(min){return Math.floor(min/60)+' h'+(min%60?' '+min%60+' min':'')}
+function timeData(v,teacher){
+ let info={teacher}
+ const partial=v.periodType==='partial'
+ if(teacher){
+  info.periodType=partial?'partial':'full'
+  info.teachingUnit=v.teachingUnit==='chair'?'chair':'module'
+  if(!partial&&v.weekly){
+   if(!/^\d{1,3}$/.test(v.weekly)||+v.weekly<1)return {error:'Revisá la cantidad semanal.'}
+   info.weekly=+v.weekly
+  }
+  if(v.sessions){
+   if(!/^\d{1,3}$/.test(v.sessions)||+v.sessions<1||!/^\d{1,4}$/.test(v.duration)||+v.duration<1||+v.duration>1440)return {error:'Ingresá la cantidad de clases y los minutos de cada una.'}
+   info.sessions=+v.sessions;info.duration=+v.duration;info.minutes=info.sessions*info.duration
+  }
+ }else if(v.worked){
+  if(!/^\d{1,3}([,.]\d{1,2})?$/.test(v.worked))return {error:'Ingresá las horas trabajadas, por ejemplo 32,5.'}
+  info.minutes=Math.round(Number(v.worked.replace(',','.'))*60)
+  info.worked=v.worked
+  if(!info.minutes)return {error:'Ingresá un tiempo mayor a cero.'}
+ }
+ if(teacher&&v.duration&&!v.sessions)return {error:'Completá la cantidad de clases dadas.'}
+ if(teacher&&v.prep&&v.prep!=='0'){
+  if(!info.minutes||!/^\d{1,3}([,.]\d{1,2})?$/.test(v.prep))return {error:'Completá las clases y revisá las horas de preparación.'}
+  info.prep=v.prep;info.extra=Math.round(Number(v.prep.replace(',','.'))*60)
+ }
+ if((info.minutes||0)+(info.extra||0)>44640)return {error:'Revisá los tiempos. Superan las horas de un mes.'}
+ return info.minutes||info.weekly?info:null
+}
+function rateResult(t,net){
+ if(t?.error)return '<p class="error">'+t.error+'</p>'
+ if(!t||!(net>0))return '<p class="note">Completá el importe y la carga de trabajo para ver el cálculo.</p>'
+ const total=t.minutes+(t.extra||0)
+ let html=''
+ if(t.minutes){
+  html='<div class="estimate"><span>Neto por hora'+(t.extra?' total':'')+'</span><strong>'+fmt(perHour(net,total))+'</strong></div><p class="note">'+fmt(net)+' ÷ '+clock(total)+(t.extra?' (incluye preparación y corrección)':'')+'.</p>'
+  if(t.extra)html+=item('Por hora frente al curso',fmt(perHour(net,t.minutes)))
+  if(t.sessions)html+=item('Por clase de '+t.duration+' min',fmt(Math.round(net/t.sessions)))
+ }
+ if(t.weekly)html+=item('Neto mensual por '+unitLabel[t.teachingUnit]+' semanal',fmt(Math.round(net/t.weekly)))+'<p class="note">Promedio de tu neto mensual dividido por '+t.weekly+'. Puede incluir sumas fijas.</p>'
+ return html
+}
+function rateFields(t={},copy=false){
+ const input=(name,label,hint,fallback='')=>'<label>'+label+'<input name="'+name+'" inputmode="'+(['worked','prep'].includes(name)?'decimal':'numeric')+'" maxlength="7" placeholder="'+hint+'" value="'+esc((copy&&name!=='weekly'?null:t[name])??fallback)+'"></label>'
+ return '<fieldset id="workTime"><h3 id="rateTitle">¿Cuánto vale mi hora?</h3><fieldset id="teacherTime">'+
+ '<p class="note">Usá el importe de un solo cargo o suplencia y las clases del mismo período. Si duran distinto, cargá la duración promedio en minutos. Separá el aguinaldo y los retroactivos.</p>'+
+ '<label>Período del recibo<select name="periodType"><option value="full">Mes completo</option><option value="partial" '+(t.periodType==='partial'?'selected':'')+'>Suplencia corta o mes parcial</option></select></label>'+
+ '<fieldset id="weeklyTime"><label>Unidad del recibo<select name="teachingUnit"><option value="module">Módulo</option><option value="chair" '+(t.teachingUnit==='chair'?'selected':'')+'>Hora cátedra</option></select></label>'+input('weekly','Cantidad semanal (opcional)','Ej. 2')+'</fieldset>'+
+ '<div class="line">'+input('sessions','Clases dadas','Ej. 8')+input('duration','Minutos por clase','Ej. 60')+'</div>'+
+ input('prep','Horas de preparación y corrección (opcional)','Ej. 2,5')+'</fieldset>'+
+ '<fieldset id="otherTime">'+input('worked','Horas trabajadas en el período (opcional)','Ej. 80')+'</fieldset>'+
+ '<div id="rateOutput" aria-live="polite"></div><div id="scaleBox">'+pbaRef+'</div></fieldset>'
+}
+function renderRate(f,teacher,net){
+ const hide=(id,flag)=>{$(id).disabled=$(id).hidden=flag}
+ hide('teacherTime',!teacher);hide('otherTime',teacher)
+ hide('weeklyTime',f.elements.namedItem('periodType').value==='partial')
+ $('scaleBox').hidden=!teacher||$('weeklyTime').hidden||f.elements.namedItem('teachingUnit').value!=='module'
+ $('rateTitle').textContent=teacher?'Valor de tu hora docente':'Valor de tu hora'
+ const info=timeData(Object.fromEntries(new FormData(f)),teacher)
+ $('refTotal').textContent=info?.weekly&&info.teachingUnit==='module'?info.weekly+' × $ 37.067,50 = '+fmt(info.weekly*3706750)+' de básico mensual en noviembre de 2026.':''
+ $('rateOutput').innerHTML=rateResult(info,net)
+}
+function quickRate(){
+ let t=db.hourDraft||{}
+ openSheet('¿Cuánto vale mi hora?','<p>Simulá con el sueldo de bolsillo. Este cálculo se guarda aparte y no suma un trabajo.</p><form id="quick"><label>Actividad<select name="activity"><option value="teach">Docencia</option><option value="other" '+(t.activity==='other'?'selected':'')+'>Otro rubro</option></select></label>'+money('takeHome','Neto del período (ARS)',esc(t.takeHome||''))+rateFields(t)+btn('clearRate','Limpiar cálculo','secondary')+btn('close','Listo')+'</form>')
+ const f=$('quick')
+ const refresh=()=>renderRate(f,f.elements.namedItem('activity').value==='teach',parseMoney(f.elements.namedItem('takeHome').value))
+ f.onsubmit=e=>e.preventDefault()
+ f.oninput=f.onchange=()=>{refresh();db.hourDraft=Object.fromEntries(Array.from(f.elements).filter(e=>e.name).map(e=>[e.name,e.value]));save()}
+ refresh()
+}
+function rateDetail(j){
+ const t=j.salary?.time
+ return t?'<section class="rateDetail"><h3>'+(t.teacher?'Tu hora docente':'Tu hora')+'</h3>'+rateResult(t,j.sum)+'</section>':''
+}
+function averageRate(group){
+ const selected=group.filter(j=>j.salary?.time?.minutes)
+ if(!selected.length)return ''
+ const mins=sum(selected,j=>j.salary.time.minutes+(j.salary.time.extra||0))
+ return '<p class="average">'+amount(perHour(sum(selected,j=>j.sum),mins))+' por hora · '+clock(mins)+' en '+selected.length+' de '+group.length+' trabajos</p>'
+}
+
+Object.assign(paths,{
+ cal:'M4 5H20V21H4ZM8 3V7M16 3V7M4 10H20M8 14H10M14 14H16M8 17H10',
+ camera:'M3 7H7L9 4H15L17 7H21V20H3ZM16 13A4 4 0 1 1 8 13A4 4 0 1 1 16 13',
+ graph:'M3 18L10 11L13 14L21 5M14 5H21V12',
+ gift:'M3 8H21V12H3ZM5 12V21H19V12M12 8V21M12 8C-2 8 9 -4 12 8C26 8 15 -4 12 8',
+ target:'M21 12A9 9 0 1 1 12 3M16 12A4 4 0 1 1 12 8M12 12L21 3M17 3V7H21',
+ compare:'M9 5L4 10L9 15M4 10H18M15 11L20 16L15 21M20 16H6'
+})
+paths.wallet='M3 6H20V20H3ZM3 6L16 3V6M20 11H15V15H20'
+const toolList=[['budget','target','Presupuesto'],['history','graph','Historial'],['expenses','wallet','Gastos'],['agenda','cal','Calendario'],['scan','camera','Leer recibo'],['goals','target','Ahorro'],['compare','compare','Comparar'],['raises','graph','Aumentos'],['sac','gift','Aguinaldo']]
+function toolsGrid(){return '<section class="toolgrid">'+toolList.map(([id,ico,title])=>btn(id,icon(ico,21)+title,'tooltile')).join('')+'</section>'}
+const scope=()=>db.demo?'demo':'real'
+const subtitle=()=>db.demo?'<p class="demoHint">Modo de ejemplo · Separado de tus datos</p>':''
+const monthLabel=m=>date(m+'-01').toLocaleDateString('es-AR',{month:'long',year:'numeric'})
+const offset=(m,n)=>{let d=date(m+'-01');d.setMonth(d.getMonth()+n);return iso(d).slice(0,7)}
+const byDate=m=>jobs().filter(j=>j.when.slice(0,7)===m)
+const earned=j=>j.salary?.earned||j.when.slice(0,7)
+const changePct=(a,b)=>b?((a>b?'+':'')+((a-b)/b*100).toLocaleString('es-AR',{maximumFractionDigits:2})+' %'):'Sin base'
+const delta=(a,b)=>db.hide?'••••':(a>b?'+':'')+fmt(a-b)+' · '+changePct(a,b)
+const monthInput=(id,label,m)=>'<label>'+label+'<input type="month" min="1900-01" max="9999-12" id="'+id+'" value="'+m+'"></label>'
+const expenseCats=['Alquiler','Servicios','Alimentos','Transporte','Salud','Educación','Impuestos','Cuotas y deudas','Ocio','Otros']
+const expenseList=()=>db.expenses[scope()]??=[]
+const expensesFor=m=>expenseList().filter(x=>x.when.startsWith(m))
+function expenseTotals(list){let total=sum(list,x=>x.n),paid=sum(list,x=>x.paid?x.n:0);return {total,paid,pending:total-paid}}
+const actualIncome=m=>sum(jobs(),j=>sum(j.pay.filter(p=>p.day?.startsWith(m)),p=>p.n))
+const actualExpense=m=>sum(expenseList().filter(x=>x.paid&&(x.paidAt||x.when).startsWith(m)),x=>x.n)
+function expenseOverview(m,total,received,inSheet=false){
+ const e=expenseTotals(expensesFor(m)),income=actualIncome(m),out=actualExpense(m)
+ return '<section class="budget-card"><div class="line"><h2>Tu balance del mes</h2>'+(inSheet?'':btn('expenses','Ver gastos','budget-link'))+'</div>'+
+ '<div class="balance-kpis"><div><small>Ingresó este mes</small><b>'+amount(income)+'</b></div><div><small>Pagaste este mes</small><b>'+amount(out)+'</b></div></div>'+
+ '<div class="budget-grid"><div><small>Disponible del mes</small><strong class="'+(income-out<0?'negative':'')+'">'+amount(income-out)+'</strong><small class="formula">'+amount(income)+' − '+amount(out)+'</small></div><div><small>Si cobrás y pagás todo</small><strong class="'+(total-e.total<0?'negative':'')+'">'+amount(total-e.total)+'</strong><small class="formula">'+amount(total)+' − '+amount(e.total)+'</small></div></div>'+
+ item('Gastos previstos del mes',amount(e.total))+item('De esos gastos, pendientes',amount(e.pending))+
+ '<p>El disponible usa fechas de pago reales y no incluye saldos de otros meses. La previsión usa los vencimientos; los descuentos del recibo ya están incluidos.</p>'+btn('expenseNew',icon('plus',18)+' Agregar gasto','secondary budget-add')+'</section>'
+}
+const budgetStore=()=>db.budgets[scope()]??={}
+const budgetFor=m=>budgetStore()[m]||{}
+const colors=['#6843db','#e99542','#168661','#4072d9','#be477c','#966b39','#788391','#c4594c','#15a6a3','#64748b']
+function budget(){
+ const list=expensesFor(period),limits=budgetFor(period),tot=expenseTotals(list).total,limitTotal=sum(Object.values(limits),n=>n)
+ const groups=expenseCats.map((name,i)=>({name,i,spent:sum(list.filter(x=>x.cat===i),x=>x.n),limit:limits[i]||0})).filter(x=>x.spent||x.limit)
+ let bars=groups.filter(x=>x.spent>0).map(x=>'<i style="width:'+x.spent/Math.max(1,tot)*100+'%;background:'+colors[x.i]+'"></i>').join('')
+ let html='<p>Planificá tus gastos por categoría y compará lo previsto con tus límites. Los gastos pagados y pendientes cuentan.</p>'+item('Gastos previstos',amount(tot))+item('Límites asignados',amount(limitTotal))+
+ (tot&&!db.hide?'<div class="stackbar" role="img" aria-label="Distribución de gastos">'+bars+'</div>':'')+
+ (groups.length?groups.map(x=>'<section class="panel8"><div class="line"><h3><i class="cat-dot" style="background:'+colors[x.i]+'"></i>'+esc(x.name)+'</h3><b>'+amount(x.spent)+'</b></div>'+(x.limit?item('Límite del mes',amount(x.limit))+'<div class="limitbar"><i class="'+(x.spent>x.limit?'over':'')+'" style="width:'+Math.min(100,x.spent/x.limit*100)+'%"></i></div><p class="'+(x.spent>x.limit?'over-text':'')+'">'+(x.spent>x.limit?'Excede por ':'Disponible del límite: ')+amount(Math.abs(x.limit-x.spent))+'</p>':'<p>Sin límite asignado'+(tot?' · '+Math.round(x.spent/tot*100)+'% de los gastos':'')+'</p>')+'</section>').join(''):'<p>Todavía no hay categorías con importes.</p>')+
+ btn('budgetEdit','Definir límites','primary')+(period!=='1900-01'?btn('budgetCopy','Copiar límites del mes anterior','secondary'):'')+btn('expenses','Ver gastos','secondary')
+ openSheet('Presupuesto · '+monthLabel(period),subtitle()+html)
+}
+function editBudget(){
+ const old=budgetFor(period)
+ form('Límites para '+monthLabel(period),'<p>Completá los importes que quieras controlar. Dejá vacío para no fijar un límite.</p>'+expenseCats.map((c,i)=>'<label>'+c+' (ARS)<input inputmode="decimal" name="lim'+i+'" placeholder="Sin límite" value="'+(old[i]?raw(old[i]):'')+'"></label>').join(''),'Guardar límites',v=>{
+  let next={}
+  for(let i=0;i<expenseCats.length;i++){let n=v['lim'+i].trim()?parseMoney(v['lim'+i]):0;if(!(n>=0&&n<1e12))return 'Revisá el importe de '+expenseCats[i]+'.';if(n)next[i]=n}
+  budgetStore()[period]=next;render();budget()
+ })
+}
+function copyBudget(){
+ const old=budgetFor(offset(period,-1)),current=budgetFor(period)
+ budgetStore()[period]={...old,...current};render();budget()
+}
+function historyView(){
+ const list=Array.from({length:6},(_,i)=>offset(period,-i)).filter(m=>/^\d{4}-\d\d$/.test(m)&&m>='1900-01')
+ const rows=list.map(m=>({m,income:actualIncome(m),out:actualExpense(m),forecast:sum(byDate(m),j=>j.sum)-expenseTotals(expensesFor(m)).total}))
+ const max=Math.max(1,...rows.flatMap(x=>[x.income,x.out]))
+ openSheet('Historial de los últimos 6 meses',subtitle()+'<p>Ingresos y gastos efectivamente registrados por fecha de pago. El saldo no equivale necesariamente a dinero ahorrado en el banco.</p>'+
+ '<div class="legend8"><span class="incomeLegend">● Ingresos</span><span class="expense-legend">● Gastos</span></div>'+
+ rows.map(x=>'<section class="panel8 history-month"><h3>'+monthLabel(x.m)+'</h3>'+item('Ingresos cobrados',amount(x.income))+(!db.hide?'<div class="historybar"><i style="width:'+x.income/max*100+'%"></i></div>':'')+item('Gastos pagados',amount(x.out))+(!db.hide?'<div class="historybar out"><i style="width:'+x.out/max*100+'%"></i></div>':'')+item('Saldo efectivo del mes',amount(x.income-x.out))+item('Saldo previsto',amount(x.forecast))+'</section>').join(''))
+}
+function expenseRow(x){
+ let state=x.paid?'Pagado':x.when<today()?'Vencido':'Pendiente'
+ return '<button class="row expense-row" data-act="expenseDetail'+x.id+'"><span class="badge expense-badge">'+icon('wallet',21)+'</span><div><b>'+esc(x.name)+'</b><small>'+esc(expenseCats[x.cat])+' · '+short(x.when)+(x.fixed?' · Fijo':'')+'</small></div><div class="right"><b>'+amount(x.n)+'</b><span class="pill '+(x.paid?'done':x.when<today()?'late':'')+'">'+state+'</span></div></button>'
+}
+function expenses(m=period){
+ const list=expensesFor(m).sort((a,b)=>Number(a.paid)-Number(b.paid)||a.when.localeCompare(b.when)),inc=byDate(m)
+ const grouped=expenseCats.map((c,i)=>[c,sum(list.filter(x=>x.cat===i),x=>x.n)]).filter(([,n])=>n)
+ openSheet('Gastos del mes',subtitle()+'<div class="line months8"><button id="expensePrev" aria-label="Mes anterior">'+icon('prev')+'</button><b>'+monthLabel(m)+'</b><button id="expenseNext" aria-label="Mes siguiente">'+icon('next')+'</button></div>'+expenseOverview(m,sum(inc,j=>j.sum),sum(inc,paid),true)+
+ (m!=='1900-01'?btn('expenseCopy','Traer gastos fijos del mes anterior','secondary'):'')+
+ (list.length?'<div class="card expense-list">'+list.map(expenseRow).join('')+'</div>':'<p>No hay gastos cargados para este mes.</p>')+
+ (grouped.length?'<section class="panel8"><h3>Por categoría</h3>'+grouped.map(([name,n])=>item(esc(name),amount(n))).join('')+'</section>':'')+
+ '<p class="note">El disponible refleja cobros y pagos por fecha real; el saldo previsto usa las fechas previstas, incluso los pendientes.</p>')
+ $('expensePrev').disabled=m==='1900-01';$('expenseNext').disabled=m==='9999-12'
+ $('expensePrev').onclick=()=>{period=offset(m,-1);render();expenses(period)}; $('expenseNext').onclick=()=>{period=offset(m,1);render();expenses(period)}
+}
+function editExpense(x){
+ const when=x?.when||(period===now()?today():period+'-01')
+ form(x?'Editar gasto':'Nuevo gasto','<label>Concepto<input required maxlength="75" name="name" placeholder="Ej. Alquiler" value="'+esc(x?.name||'')+'"></label>'+
+ '<label>Categoría<select name="cat">'+expenseCats.map((c,i)=>'<option value="'+i+'" '+((x?.cat??0)===i?'selected':'')+'>'+c+'</option>').join('')+'</select></label>'+
+ money('n','Importe (ARS)',x?raw(x.n):'')+day('when','Fecha de vencimiento',when)+
+ '<label>Estado<select name="status"><option value="pending">Pendiente</option><option value="paid" '+(x?.paid?'selected':'')+'>Pagado</option></select></label>'+
+ day('paidAt','Fecha de pago (si está pagado)',x?.paidAt||(x?.paid?x.when:today()))+
+ '<label class="expense-check"><input name="fixed" type="checkbox" '+(x?.fixed?'checked':'')+'> Gasto fijo mensual</label>',x?'Guardar cambios':'Guardar gasto',v=>{
+  let n=parseMoney(v.n),c=+v.cat
+  if(!v.name.trim()||!(n>0&&n<1e12)||!Number.isInteger(c)||c<0||c>=expenseCats.length)return 'Revisá el concepto, la categoría y el importe.'
+  if(v.status==='paid'&&(!v.paidAt||v.paidAt>today()))return 'La fecha de pago no puede ser futura.'
+  const data={name:v.name.trim(),n,cat:c,when:v.when,paid:v.status==='paid',paidAt:v.status==='paid'?v.paidAt:null,fixed:v.fixed==='on'}
+  if(x)Object.assign(x,data);else {let id=uid();expenseList().push({...data,id,series:id})}
+  period=v.when.slice(0,7);render();expenses(period);pending.then(ok=>toast(ok?'Gasto guardado':'Cambios sin guardar'))
+ })
+ const f=dlg.querySelector('form'),pd=f.elements.paidAt;function togglePaidDate(){pd.disabled=pd.closest('label').hidden=f.elements.status.value!=='paid'} f.elements.status.onchange=togglePaidDate;togglePaidDate()
+}
+function expenseDetails(x){
+ openSheet('Detalle del gasto','<h3>'+esc(x.name)+'</h3>'+item('Categoría',esc(expenseCats[x.cat]))+item('Vencimiento',date(x.when).toLocaleDateString('es-AR'))+item('Importe',amount(x.n))+item('Estado',x.paid?'Pagado':'Pendiente')+(x.paid?item('Fecha de pago',date(x.paidAt||x.when).toLocaleDateString('es-AR')):'')+(x.fixed?'<p>Gasto fijo mensual.</p>':'')+
+ btn('expenseToggle'+x.id,x.paid?'Marcar pendiente':'Marcar como pagado')+btn('expenseEdit'+x.id,'Editar gasto','secondary')+btn('expenseDrop'+x.id,'Eliminar gasto','danger')+btn('expenses','Volver a gastos','secondary'))
+}
+function copyExpenses(){
+ if(period==='1900-01')return
+ let previous=expensesFor(offset(period,-1)).filter(x=>x.fixed),cur=expensesFor(period),copied=0
+ for(let x of previous){
+  const series=x.series||x.id
+  if(cur.some(y=>y.series===series||(y.cat===x.cat&&normalize8(y.name)===normalize8(x.name))))continue
+  let d=date(period+'-01');d.setMonth(d.getMonth()+1,0)
+  const obj={...x,id:uid(),series,when:period+'-'+pad(Math.min(d.getDate(),+x.when.slice(-2))),paid:false,paidAt:null}
+  expenseList().push(obj);cur.push(obj);copied++
+ }
+ render();expenses();pending.then(ok=>toast(ok?(copied?copied+' gasto(s) fijo(s) copiado(s)':'No hay gastos fijos nuevos para copiar'):'Cambios sin guardar'))
+}
+function expenseAction(a){
+ const rule=/^(expenseDetail|expenseToggle|expenseEdit|expenseDrop|expenseYes)(.+)$/.exec(a)
+ if(!rule)return false
+ const list=expenseList(),x=list.find(v=>v.id===rule[2])
+ if(!x)return true
+ if(rule[1]==='expenseDetail'){period=x.when.slice(0,7);render();expenseDetails(x)}
+ if(rule[1]==='expenseEdit')editExpense(x)
+ if(rule[1]==='expenseToggle'){x.paid=!x.paid;x.paidAt=x.paid?today():null;render();expenseDetails(x);pending.then(ok=>toast(ok?'Estado del gasto actualizado':'Cambios sin guardar'))}
+ if(rule[1]==='expenseDrop')openSheet('¿Eliminar el gasto?','<p>'+esc(x.name)+'</p>'+btn('expenseYes'+x.id,'Eliminar','danger')+btn('expenses','Cancelar','secondary'))
+ if(rule[1]==='expenseYes'){list.splice(list.indexOf(x),1);render();expenses();pending.then(ok=>toast(ok?'Gasto eliminado':'Cambios sin guardar'))}
+ return true
+}
+function compare(){
+ openSheet('Comparar meses',subtitle()+'<div class="pair">'+monthInput('m1','Desde',period==='1900-01'?period:offset(period,-1))+monthInput('m2','Hasta',period)+'</div><div id="comparison"></div>')
+ function fill(){
+  let a=$('m1').value,b=$('m2').value
+  if(!a||!b||a>=b)return $('comparison').innerHTML='<p>Elegí dos meses en orden.</p>'
+  let x=byDate(a),y=byDate(b)
+  let html='<p>Por fecha prevista de cobro. Incluye todos los trabajos del mes.</p>'
+  for(let [title,fn] of [['Neto previsto',j=>j.sum],['Cobrado',paid],['Por cobrar',due],['Descuentos',deduction]]){
+   let u=sum(x,fn),v=sum(y,fn)
+   html+='<section class="panel8"><h3>'+title+'</h3>'+[[a,u,x],[b,v,y]].map(([m,n,arr])=>'<div class="line"><span>'+monthLabel(m)+'</span><b>'+(arr.length?amount(n):'Sin datos')+'</b></div>'+(!db.hide&&arr.length?'<div class="track8"><i style="width:'+n/Math.max(1,u,v)*100+'%"></i></div>':'')).join('')+(x.length&&y.length?'<strong class="diff">'+delta(v,u)+'</strong>':'')+'</section>'
+  }
+  const ex=expenseTotals(expensesFor(a)),ey=expenseTotals(expensesFor(b))
+  html+='<section class="panel8"><h3>Gastos y saldo previsto</h3>'+item(monthLabel(a)+' · Gastos',amount(ex.total))+item(monthLabel(b)+' · Gastos',amount(ey.total))+item(monthLabel(a)+' · Saldo',amount(sum(x,j=>j.sum)-ex.total))+item(monthLabel(b)+' · Saldo',amount(sum(y,j=>j.sum)-ey.total))+'</section>'
+  $('comparison').innerHTML=html
+ }
+ $('m1').onchange=$('m2').onchange=fill;fill()
+}
+function agenda(m=period){
+ let first=date(m+'-01'),count=new Date(first.getFullYear(),first.getMonth()+1,0).getDate(),list=byDate(m),outlays=expensesFor(m)
+ let grid=['Lu','Ma','Mi','Ju','Vi','Sá','Do'].map(x=>'<b>'+x+'</b>').join('')+'<span></span>'.repeat((first.getDay()+6)%7)
+ let todayAR=argentina()
+ for(let i=1;i<=count;i++){
+  let day=m+'-'+pad(i),arr=list.filter(j=>j.when===day),pending=arr.some(j=>due(j)>0),hasExpense=outlays.some(x=>x.when===day)
+  grid+='<button type="button" data-day="'+day+'" class="'+(day===todayAR?'today8 ':'')+(arr.length?(pending?'waiting8 ':'settled8 '):'')+(hasExpense?'expense-day':'')+'" aria-label="'+day+' · '+arr.length+' cobros · '+outlays.filter(x=>x.when===day).length+' gastos">'+i+'</button>'
+ }
+ openSheet('Calendario de cobros y gastos',subtitle()+'<div class="line months8"><button id="earlier" aria-label="Mes anterior">'+icon('prev')+'</button><b>'+monthLabel(m)+'</b><button id="later" aria-label="Mes siguiente">'+icon('next')+'</button></div><div class="week8" id="grid8">'+grid+'</div><p class="legend8"><span>● Pendiente o parcial</span><span>● Cobrado</span><span class="expense-legend">● Gasto</span></p><div id="day8"></div>'+btn('viewMonth','Ver este mes en Inicio','secondary'))
+ $('earlier').disabled=m==='1900-01';$('later').disabled=m==='9999-12'
+ $('earlier').onclick=()=>agenda(offset(m,-1));$('later').onclick=()=>agenda(offset(m,1))
+ function show(day){
+  for(let b of $('grid8').querySelectorAll('button'))b.setAttribute('aria-pressed',String(day===b.dataset.day))
+  let arr=list.filter(j=>!day||j.when===day).sort((a,b)=>a.when.localeCompare(b.when)),out=outlays.filter(x=>!day||x.when===day).sort((a,b)=>a.when.localeCompare(b.when))
+  $('day8').innerHTML='<div class="line"><h3>'+(day?short(day):'Todo el mes')+'</h3><b>'+amount(sum(arr,due))+' pendiente</b></div>'+(arr.length?'<div class="card">'+arr.map(j=>'<button data-id="'+j.id+'" class="row">'+badge(j.cat)+'<div><b>'+esc(j.name)+'</b><small>'+short(j.when)+' · '+(due(j)?'Por cobrar':'Cobrado')+'</small></div><b>'+amount(due(j)||j.sum)+'</b></button>').join('')+'</div>':'<p>Sin cobros previstos.</p>')+'<div class="line expense-calendar-heading"><h3>Gastos</h3><b>'+amount(expenseTotals(out).pending)+' pendiente</b></div>'+(out.length?'<div class="card">'+out.map(expenseRow).join('')+'</div>':'<p>Sin gastos previstos.</p>')+(day?btn('allDays','Ver todo el mes','secondary'):'')
+  let back=$('day8').querySelector('[data-act="allDays"]');if(back)back.onclick=()=>show('')
+ }
+ $('grid8').onclick=e=>{if(e.target.dataset.day)show(e.target.dataset.day)}
+ document.querySelector('[data-act="viewMonth"]').onclick=()=>{period=m;tab=filter=0;finish()}
+ show('')
+}
+const normalize8=s=>s.toLowerCase().trim().replace(/\s+/g,' ')
+const groupKey=j=>JSON.stringify([normalize8(j.salary.company),normalize8(j.name),j.cat])
+function raises(){
+ let groups=new Map()
+ for(let j of jobs().filter(j=>j.salary)){
+  let key=groupKey(j)
+  if(!groups.has(key))groups.set(key,[])
+  groups.get(key).push(j)
+ }
+ const sets=Array.from(groups.values())
+ if(!sets.length)return openSheet('Historial de aumentos',subtitle()+'<p>Guardá un trabajo en blanco y usá «Copiar al mes siguiente» para comparar el básico y el neto del mismo puesto.</p>'+btn('new','Agregar trabajo'))
+ openSheet('Historial de aumentos',subtitle()+'<label>Puesto y empleador<select id="series8">'+sets.map(([j],i)=>'<option value="'+i+'">'+esc(j.name+' · '+j.salary.company+' · '+actName(j))+'</option>').join('')+'</select></label><div id="history8"></div>')
+ function fill(){
+  let arr=sets[+$('series8').value],months=[...new Set(arr.map(earned))].sort(),prev
+  let html=months.map(m=>{
+   let rows=arr.filter(j=>earned(j)===m),combined=rows.some(j=>j.salary.combined),base=sum(rows,j=>j.salary.gross),net=sum(rows,j=>j.sum)
+   let h='<section class="panel8"><h3>'+monthLabel(m)+'</h3>'+item('Básico',combined?'Sin desglose':amount(base))+item('Neto',amount(net))+(prev?'<p>Desde '+monthLabel(prev.m)+'</p>'+item('Cambio del básico',combined||prev.combined?'Sin desglose':delta(base,prev.base))+item('Cambio del neto',delta(net,prev.net)):'<p>Primer registro</p>')+(rows.length>1?'<p>Se sumaron '+rows.length+' recibos.</p>':'')+'</section>'
+   prev={m,base,net,combined};return h
+  })
+  $('history8').innerHTML='<p>Por mes trabajado. Si falta, se usa el de cobro. Los cambios pueden deberse a horas o suplencias distintas.</p>'+html.reverse().join('')
+ }
+ $('series8').onchange=fill;fill()
+}
+function goalList(){db.goals??={};return db.goals[scope()]??=[]}
+function goals(){
+ let list=goalList()
+ openSheet('Metas de ahorro',subtitle()+'<p>Registrá lo que apartaste. Los aportes no modifican tus cobros.</p>'+btn('goalNew',icon('plus')+' Nueva meta')+list.map(g=>{
+  let pct=Math.min(100,g.saved/g.target*100)
+  return '<section class="panel8"><h3>'+esc(g.name)+'</h3>'+item('Ahorrado',amount(g.saved))+item('Objetivo',amount(g.target))+'<div class="track8"><i style="width:'+pct+'%"></i></div><p>'+(pct>=100?'¡Meta cumplida!':Math.floor(pct)+' % · Faltan '+amount(g.target-g.saved))+'</p><div class="pair">'+btn('deposit8'+g.id,'Aportar')+btn('edit8'+g.id,'Editar','secondary')+'</div></section>'
+ }).join(''))
+}
+function saveGoal(g,add=false){
+ const list=goalList()
+ form(add?'Aportar a tu meta':g?'Editar meta':'Nueva meta',add?item(esc(g.name),amount(g.saved))+money('cash','Importe que apartaste (ARS)'):'<label>Nombre<input name="name" maxlength="50" required placeholder="Ej. Vacaciones" value="'+esc(g?.name||'')+'"></label>'+money('target','Quiero ahorrar (ARS)',g?raw(g.target):'')+money('saved','Ya ahorré (ARS)',raw(g?.saved||0)),'Guardar',v=>{
+  if(add){
+   let n=parseMoney(v.cash);if(!(n>0&&n+g.saved<1e12))return 'Revisá el importe.'
+   g.saved+=n
+  }else{
+   let target=parseMoney(v.target),saved=parseMoney(v.saved)
+   if(!v.name.trim()||!(target>0&&saved>=0))return 'Revisá el nombre y los importes.'
+   let data={target,saved,name:v.name.trim()}
+   if(g)Object.assign(g,data);else list.unshift({...data,id:uid()})
+  }
+  render();goals()
+ })
+ if(g&&!add)$('sheet').insertAdjacentHTML('beforeend',btn('drop8'+g.id,'Eliminar meta','danger'))
+}
+function goalAction(a){
+ const rule=/^(deposit8|edit8|drop8|yes8)(.+)$/.exec(a)
+ if(!rule)return false
+ let list=goalList(),g=list.find(x=>x.id===rule[2]);if(!g)return true
+ if(rule[1]==='drop8')openSheet('¿Eliminar esta meta?','<p>'+esc(g.name)+'</p>'+btn('yes8'+g.id,'Eliminar')+btn('goals','Cancelar','secondary'))
+ else if(rule[1]==='yes8'){list.splice(list.indexOf(g),1);render();goals()}
+ else saveGoal(g,rule[1]==='deposit8')
+ return true
+}
+function sacEstimate(values,months){
+ return Math.round(Math.max(...values)*months/12)
+}
+function sac(){
+ let salaries=jobs().filter(j=>j.salary),companies=[...new Set(salaries.map(j=>normalize8(j.salary.company)))]
+ let year=+period.slice(0,4)
+ openSheet('Calculá tu aguinaldo',subtitle()+'<p>Estimación del medio aguinaldo bruto por empleador. Revisá las remuneraciones computables antes de usar el resultado.</p><label>Empleador<select id="company8">'+companies.map((c,i)=>'<option value="'+i+'">'+esc(salaries.find(j=>normalize8(j.salary.company)===c).salary.company)+'</option>').join('')+'<option value="manual">Carga manual</option></select></label><div class="pair"><label>Año<input id="year8" type="number" min="1900" max="9999" value="'+year+'"></label><label>Semestre<select id="half8"><option value="0">Ene – jun</option><option value="6" '+(+period.slice(5)>6?'selected':'')+'>Jul – dic</option></select></label></div><div id="sacSheet"></div>'+btn('close','Listo'))
+ function build(){
+  year=+$('year8').value
+  if(!Number.isInteger(year)||year<1900||year>9999)return $('sacSheet').innerHTML='<p>Revisá el año.</p>'
+  let c=companies[$('company8').value],start=+$('half8').value
+  let months=Array.from({length:6},(_,i)=>year+'-'+pad(start+i+1))
+  let group=salaries.filter(j=>normalize8(j.salary.company)===c&&months.includes(earned(j)))
+  let suggested=months.map(m=>sum(group.filter(j=>earned(j)===m),j=>j.salary.gross+j.salary.bonus))
+  let key=JSON.stringify([scope(),c||'',year,start]),draft=db.sacDrafts?.[key]
+  $('sacSheet').innerHTML='<p>'+(draft?'Se recuperó tu simulación. ':group.length?'Precarga con básicos y adicionales del mes trabajado. ':'Completá los meses que correspondan. ')+(group.some(j=>!j.salary.earned)?'Hay recibos sin mes trabajado. Se usó el mes de cobro. ':'')+'Excluí importes no computables y otros aguinaldos.</p><form id="sacForm"><div class="pair">'+months.map((m,i)=>'<label>'+monthLabel(m).split(' ')[0]+'<input inputmode="decimal" placeholder="—" name="month'+i+'" value="'+esc(draft?.values[i]??(suggested[i]?raw(suggested[i]):''))+'"></label>').join('')+'</div><label>Meses trabajados (hasta 6)<input name="count" inputmode="decimal" placeholder="Ej. 3,5" value="'+esc(draft?.count??(suggested.filter(Boolean).length||''))+'"></label><p>Confirmá el tiempo trabajado. Varias suplencias en el mismo mes no duplican el tiempo.</p><div id="sacResult" aria-live="polite"></div></form>'+btn('resetSac','Volver a los importes iniciales','secondary')+'<p>Mejor remuneración mensual × 50 % × meses / 6. Las fracciones de mes son aproximadas. Verificá el régimen de tu empleo, en especial para docencia provincial. No se suma a tus ingresos.</p><a class="legal8" target="_blank" rel="noopener noreferrer" href="https://www.argentina.gob.ar/normativa/nacional/norma-105143/texto">Referencia nacional · Decreto 1078/84</a>'
+  const f=$('sacForm')
+  function update(keep){
+   let v=Object.fromEntries(new FormData(f)),values=months.map((m,i)=>v['month'+i]),n=values.map(x=>parseMoney(x||'0')),count=parseMoney(v.count)/100
+   if(keep){db.sacDrafts??={};db.sacDrafts[key]={values,count:v.count};save()}
+   let max=Math.max(...n)
+   $('sacResult').innerHTML=max>0&&count>0&&count<=6?item('Mejor remuneración',fmt(max))+'<div class="estimate"><span>SAC bruto estimado</span><strong>'+fmt(sacEstimate(n,count))+'</strong></div>':'<p>Ingresá al menos un importe positivo y el tiempo trabajado entre 0 y 6 meses.</p>'
+  }
+  f.onsubmit=e=>e.preventDefault();f.oninput=()=>update(true)
+  $('sacSheet').querySelector('button').onclick=()=>{if(db.sacDrafts)delete db.sacDrafts[key];save();build()}
+  update(false)
+ }
+ for(let id of ['year8','half8','company8'])$(id).onchange=build
+ build()
+}
+function extractSlip(text){
+ const out={}
+ for(let line of text.split(/\r?\n/)){
+  let tag=line.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+  let kind=/neto|liquido|total a (cobrar|pagar)/.test(tag)?'net':/total.*(descuent|deduc|retenc)|^\s*(descuentos|deducciones)/.test(tag)?'discount':/total.*(haber|bruto|remuneraci)|sueldo bruto|total devengado/.test(tag)?'total':/sueldo basico|basico/.test(tag)?'base':''
+  if(!kind)continue
+  let numbers=line.match(/\d{1,3}(?:\.\d{3})+(?:,\d{1,2})?|\d+(?:[,.]\d{1,2})?/g)||[]
+  let value=parseMoney(numbers.at(-1)||'')
+  if(numbers.length===1&&value>=0)out[kind]=value
+ }
+ return out
+}
+let ocrLibrary,scanId=0
+async function readSlip(file,progress,alive){
+ if(!file.type.startsWith('image/')||file.size>20000000)throw Error()
+ const image=new Image(),url=URL.createObjectURL(file)
+ try{image.src=url;await image.decode()}finally{URL.revokeObjectURL(url)}
+ const canvas=document.createElement('canvas'),scale=Math.min(2,2200/Math.max(image.naturalWidth,image.naturalHeight))
+ canvas.width=image.naturalWidth*scale;canvas.height=image.naturalHeight*scale
+ const context=canvas.getContext('2d');context.fillStyle='#fff';context.fillRect(0,0,canvas.width,canvas.height);context.drawImage(image,0,0,canvas.width,canvas.height)
+ progress('Preparando el lector en este dispositivo…')
+ if(!ocrLibrary)ocrLibrary=new Promise((resolve,reject)=>{
+  let s=document.createElement('script');s.src='/tesseract.min.js';s.onload=resolve;s.onerror=()=>{ocrLibrary=null;reject(Error())};document.body.appendChild(s)
+ })
+ await ocrLibrary
+ if(!alive())return {}
+ let worker
+ try{
+  worker=await window.Tesseract.createWorker('spa',1,{workerPath:location.origin+'/worker.min.js',corePath:location.origin+'/tesseract-core-lstm.js',langPath:location.origin,workerBlobURL:false,cacheMethod:'none',logger:m=>{if(m.status==='recognizing text')progress('Leyendo recibo · '+Math.round(m.progress*100)+' %')}})
+  if(!alive())return {}
+  await worker.setParameters({tessedit_pageseg_mode:'6'})
+  const result=await worker.recognize(canvas)
+  return extractSlip(result.data.text)
+ }finally{canvas.width=canvas.height=0;if(worker)await worker.terminate()}
+}
+function scan(){
+ if(db.drafts[draftKey()])return openSheet('Tenés un trabajo en borrador','<p>Guardalo o descartalo antes de importar otro recibo.</p>'+btn('resume','Retomar borrador'))
+ openSheet('Leer recibo',subtitle()+'<p>Elegí una foto nítida del recibo o de sus totales. La lectura se hace en tu dispositivo. No guardamos la foto ni el texto completo.</p><label class="upload8">'+icon('camera',26)+' Sacar o elegir foto<input type="file" id="photo8" accept="image/*"></label><p id="progress8" role="status">También podés cargar los importes a mano.</p><section id="review8"></section>')
+ const photo=$('photo8'),status=$('progress8')
+ function review(data){
+  const val=k=>data[k]===undefined?'':raw(data[k])
+  $('review8').innerHTML='<form id="slip8">'+money('total','Total de haberes antes de descuentos',val('total'))+money('discount','Total de descuentos',val('discount'))+money('net','Neto del recibo',val('net'))+'<label>Básico (opcional)<input inputmode="decimal" name="base" placeholder="Si figura por separado" value="'+val('base')+'"></label><div id="check8" aria-live="polite"></div><p>Controlá los tres totales con tu recibo. Si no separás el básico, se usará el bruto completo como base y se indicará en el historial.</p><button class="primary">Revisar como trabajo</button></form>'
+  const f=$('slip8')
+  function check(){
+   let v=Object.fromEntries(new FormData(f)),total=parseMoney(v.total),net=parseMoney(v.net),discount=parseMoney(v.discount),base=v.base?parseMoney(v.base):total
+   let ok=net>0&&total-discount===net&&base>0&&base<=total
+   $('check8').innerHTML=ok?'<div class="estimate">Los totales coinciden · '+fmt(net)+'</div>':'<p>El total de haberes menos descuentos debe coincidir con el neto. Revisá también el básico.</p>'
+   return ok?{gross:base,bonus:total-base,discount,net,combined:!v.base}:null
+  }
+  f.oninput=check
+  f.onsubmit=e=>{e.preventDefault();let salary=check();if(!salary)return
+   edit(null,{receipt:true,cat:5,when:period===now()?today():period+'-01',sum:salary.net,salary})
+   dlg.querySelector('form').oninput()
+  }
+ }
+ review({})
+ photo.onchange=async()=>{
+  let file=photo.files[0];if(!file)return
+  let id=++scanId,alive=()=>id===scanId&&dlg.open&&photo.isConnected
+  $('review8').innerHTML='';status.textContent='Abriendo foto…'
+  let timer8=setTimeout(()=>{if(alive()){scanId++;status.textContent='La lectura está tardando demasiado. Probá otra foto o cargá los importes.';review({})}},90000)
+  try{
+   let data=await readSlip(file,t=>{if(alive())status.textContent=t},alive)
+   if(!alive())return
+   status.textContent=Object.keys(data).length?'Lectura preliminar. Revisá y completá los importes.':'No reconocimos importes con claridad. Probá con otra foto o completalos abajo.'
+   review(data)
+  }catch{if(alive()){status.textContent='No pudimos leer la foto. Probá un JPG o PNG de hasta 20 MB o completá los campos.';review({})}}
+  finally{clearTimeout(timer8);photo.value=''}
+ }
+}
+
+function edit(j,seed){
+ const d=db.drafts[draftKey(j)],base=seed||j,p=base?.salary
+ let demoTip=db.demo?'<p class="demo">Estás en Ejemplo. '+(j?'Los cambios solo afectan al ejemplo.':'Para cargar un trabajo real, <button type="button" class="link" data-act="switch">usá tus datos</button>.')+'</p>':''
+ let label=j?'Editar trabajo':seed?.receipt?'Revisar recibo':seed?'Sueldo del mes siguiente':'Nuevo trabajo'
+ form(label,demoTip+(seed?.receipt?'<p>Completá el empleador, el trabajo y las fechas. Revisá los importes antes de guardar.</p>':seed?'<p>Copiamos los importes sin los cobros. Revisá la fecha y los montos antes de guardar.</p>':'')+
+ '<div class="tabs kind"><button type="button" data-kind="free">Independiente</button><button type="button" data-kind="salary">En blanco</button></div><input type="hidden" name="kind" value="'+(p?'salary':'free')+'">'+
+ '<label>Trabajo o concepto<input required maxlength="65" name="name" placeholder="Ej. Suplencia de Historia" value="'+esc(base?.name||'')+'"></label>'+
+ '<label>Rubro<select name="cat">'+cats.map(([n],i)=>'<option value="'+i+'" '+((base?.cat??5)===i?'selected':'')+'>'+n+'</option>').join('')+'</select></label>'+
+ '<label id="other">Nombre del rubro (opcional)<input name="sector" maxlength="40" placeholder="Ej. Comercio" value="'+esc(base?.sector||'')+'"></label>'+
+ '<fieldset id="salary"><label>Empleador<input required maxlength="70" name="company" placeholder="Ej. Escuela Secundaria" value="'+esc(p?.company||'')+'"></label>'+
+ '<label>Mes trabajado<input type="month" required min="1900-01" max="9999-12" name="earned" value="'+(p?.earned||base?.when?.slice(0,7)||period)+'"></label><p class="note">Para aumentos y aguinaldo. El calendario usa la fecha de cobro.</p>'+
+ '<label>Importe de partida<select name="combined"><option value="0">Básico separado</option><option value="1" '+(p?.combined?'selected':'')+'>Bruto con adicionales incluidos</option></select></label>'+
+ money('gross','Básico o bruto indicado (ARS)',p?raw(p.gross):'')+
+ money('bonus','Adicionales y horas extra (ARS)',raw(p?.bonus||0))+
+ '<p class="note">Usá los importes de tu recibo. La estimación es manual y no consulta a tu empleador.</p></fieldset>'+
+ '<fieldset id="free">'+money('sum','Importe antes de descuentos (ARS)',base?raw(base.sum+deduction(base)):'')+'</fieldset>'+
+ '<details><summary>Calcular por horas, módulos o jornadas</summary><div class="line"><label>Cantidad<input id="qty" inputmode="decimal" placeholder="Ej. 4,5"></label><label>Precio unitario<input id="rate" inputmode="decimal" placeholder="Ej. 5000"></label></div>'+btn('calc','Usar este cálculo','secondary')+'</details>'+
+ '<div id="discountBlock"><h3>Descuentos</h3>'+money('discount','Total a descontar (ARS)',raw(deduction(base)))+
+ '<label>Motivo (opcional)<input name="reason" maxlength="90" placeholder="Ej. Obra social, aportes o comisión" value="'+esc(base?.reason||'')+'"></label></div>'+
+ '<div class="estimate"><span>Neto estimado</span><strong id="net" aria-live="polite"></strong></div>'+
+ rateFields(p?.time||{},!!seed)+
+ day('when','Fecha prevista de cobro',base?.when||(period===now()?today():period+'-01'))+
+ (j?item('Ya cobraste',fmt(paid(j))):money('deposit','Monto ya cobrado (ARS)','0'))+
+ '<small id="draftstate">'+(d?'Borrador recuperado':'El borrador se guarda mientras escribís.')+'</small>',j?'Guardar cambios':'Guardar trabajo',v=>{
+ let formal=v.kind==='salary',s=fields(v)
+ if(formal&&(!v.company.trim()||!s))return 'Revisá el empleador y los importes. El neto debe ser positivo.'
+ if(!s)return 'Revisá los importes. El descuento debe ser menor que el total y no puede ser negativo.'
+ let n=s.net,received=j?paid(j):parseMoney(v.deposit)
+ if(!v.name.trim()||!(n>0))return 'Escribí el trabajo y un importe positivo, por ejemplo 15000,50.'
+ if(!(received>=0&&received<=n))return 'Lo cobrado debe estar entre cero y el neto a cobrar.'
+ if(formal&&!/^\d{4}-(0[1-9]|1[0-2])$/.test(v.earned))return 'Revisá el mes trabajado.'
+ if(formal&&v.combined==='1'&&s.bonus)return 'Si el bruto ya incluye adicionales, dejá los adicionales en cero.'
+ let time=formal?timeData(v,+v.cat===2):null
+ if(time?.error)return time.error
+ let data={discount:formal?0:s.discount,reason:s.discount?v.reason.trim():'',name:v.name.trim(),cat:+v.cat,sector:+v.cat===5?(v.sector||'').trim():'',sum:n,when:v.when,salary:formal?{...s,time,earned:v.earned,combined:v.combined==='1',company:v.company.trim()}:null}
+ if(j)Object.assign(j,data);else jobs().unshift({...data,id:uid(),pay:received?[{n:received,day:today()}]:[]})
+ delete db.drafts[draftKey(j)]
+ period=v.when.slice(0,7);tab=filter=0;finish(db.demo?'Ejemplo guardado':'Trabajo guardado')})
+ const f=dlg.querySelector('form'),el=n=>f.elements.namedItem(n)
+ if(d){
+  for(let n of ['name','kind','cat','sector','company','earned','combined','gross','bonus','discount','reason','sum','when','deposit',...rateKeys])if(el(n)&&d[n]!==undefined)el(n).value=d[n]
+  $('qty').value=d.hours||'';$('rate').value=d.price||'';dlg.querySelector('details').open=d.expanded
+ }
+ function refresh(){
+  let formal=el('kind').value==='salary'
+  $('salary').disabled=$('salary').hidden=!formal
+  $('free').disabled=$('free').hidden=formal
+  $('other').hidden=el('cat').value!=='5'
+  f.querySelectorAll('[data-kind]').forEach(b=>{let active=b.dataset.kind===el('kind').value;b.classList.toggle('on',active);b.setAttribute('aria-pressed',active)})
+  $('workTime').hidden=$('workTime').disabled=!formal
+  let s=fields(Object.fromEntries(new FormData(f)));$('net').textContent=s?fmt(s.net):'—'
+  if(formal)renderRate(f,el('cat').value==='2',s?.net)
+ }
+ refresh()
+ f.oninput=f.onchange=()=>{refresh();stash(j,f)}
+ f.onclick=e=>{let k=e.target.dataset.kind;if(k){el('kind').value=k;f.oninput()}}
+ f.insertAdjacentHTML('beforeend','<button type="button" class="danger" id="discard">Descartar borrador</button>')
+ $('discard').onclick=()=>{delete db.drafts[draftKey(j)];finish('Borrador descartado')}
+}
+let current
+function details(j){current=j;openSheet('Detalle del trabajo','<div class="item">'+badge(j.cat)+'<h2 style="margin-top:10px">'+esc(j.name)+'</h2><p>'+esc(actName(j))+(j.salary?' · En blanco':'')+' · Cobro previsto el '+date(j.when).toLocaleDateString('es-AR')+'</p></div>'+payrollInfo(j)+(j.reason?item('Motivo',esc(j.reason)):'')+item(j.salary||deduction(j)?'Neto estimado':'Total',fmt(j.sum))+item('Cobrado',fmt(paid(j)))+item('Por cobrar',fmt(due(j)))+(due(j)?btn('settle','Ya me pagaron')+btn('pay','Registrar cobro parcial','secondary'):'<p>Trabajo cobrado por completo.</p>')+(due(j)&&!db.demo&&new Date(j.when+'T09:00:00-03:00').getTime()>Date.now()?btn('guide','Avisar en mi calendario','secondary'):'')+rateDetail(j)+btn('edit','Editar trabajo','secondary')+(j.salary?btn('copy','Copiar al mes siguiente','secondary'):'')+(j.pay.length?'<h3 style="margin-top:20px">Historial de cobros</h3>':'')+j.pay.map((p,i)=>'<div class="line item">'+date(p.day).toLocaleDateString('es-AR')+'<b>'+fmt(p.n)+'</b>'+btn('undo'+i,'Quitar','danger')+'</div>').join('')+btn('delete','Eliminar trabajo','danger'))}
+function calendarAlert(j){
+ const stamp=new Date().toISOString().replace(/[-:]/g,'').split('.')[0]+'Z'
+ const start=new Date(j.when+'T09:00:00-03:00')
+ if(start.getTime()<=Date.now())return openSheet('Aviso de calendario','<p>Ya pasaron las 9 de esa fecha. Podés revisar los cobros de hoy en la aplicación.</p>'+btn('back','Volver','secondary'))
+ const time=d=>d.toISOString().replace(/[-:]/g,'').split('.')[0]+'Z'
+ const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Cuanto cobro//AR//ES','CALSCALE:GREGORIAN','BEGIN:VEVENT','UID:cobro-'+j.when+'@'+location.hostname,'DTSTAMP:'+stamp,'DTSTART:'+time(start),'DTEND:'+time(new Date(+start+600000)),'SUMMARY:¡Hoy es tu día de cobro!','DESCRIPTION:Revisá los pagos pendientes en MiBalance.','URL:'+location.origin+'/?hoy=1','TRANSP:TRANSPARENT','BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:¡Hoy es tu día de cobro!','TRIGGER:PT0M','END:VALARM','END:VEVENT','END:VCALENDAR',''].join('\r\n')
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar;charset=utf-8'}))
+ a.download='Cobro-'+j.when+'.ics';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000)
+}
+function calendarGuide(j){
+ openSheet('Aviso en el calendario','<p>Guardá el evento del '+short(j.when)+' a las 9:00 (Argentina) en tu calendario y verificá que tenga una alerta al comenzar.</p><p>El evento es para ese día, sin montos ni nombres. Si cobrás antes o cambia la fecha, editalo o borralo en el calendario.</p>'+btn('ics','Descargar aviso (.ics)')+btn('back','Volver','secondary'))
+}
+function payment(j){form('Registrar cobro',item('Falta cobrar',fmt(due(j)))+money('n','Importe recibido (ARS)',raw(due(j)))+day('day','Fecha de pago',today()),'Confirmar cobro',v=>{let n=parseMoney(v.n);if(!(n>0&&n<=due(j)))return 'Ingresá un importe positivo que no supere el saldo.';if(v.day>today())return 'La fecha de pago no puede ser futura.';j.pay.push({n,day:v.day});filter=0;finish(due(j)?'Pago registrado':'¡Cobrado por completo!')})}
+function switcher(){openSheet('Datos de la aplicación','<p>Los ejemplos y tus trabajos se guardan por separado en este navegador. Si borrás los datos del sitio o cambiás de dispositivo, no vas a ver tus registros.</p>'+btn('change',db.demo?'Usar mis datos':'Ver ejemplos')+(db.demo?btn('reset','Restablecer ejemplos','secondary'):'')+'<p>Los montos son en pesos argentinos. El total previsto incluye lo cobrado y lo pendiente.</p>')}
+function calendar(){form('Elegí el mes','<label>Mes de cobro<input name="m" type="month" required min="1900-01" max="9999-12" value="'+period+'"></label>','Ver mes',v=>{if(!/^\d{4}-(0[1-9]|1[0-2])$/.test(v.m))return 'Usá el formato AAAA-MM.';period=v.m;filter=0;finish()});$('sheet').insertAdjacentHTML('beforeend',btn('today','Mes actual','secondary'))}
+for(let id of ['prev','next','home','stats','add','close','settings'])$(id).innerHTML=icon(id==='add'?'plus':id,id==='add'?29:22)+({home:'Inicio',stats:'Resumen'}[id]||'')
+document.addEventListener('click',e=>{
+ let b=e.target.closest('button');if(!b)return;let {act,id,f}=b.dataset,a=act||b.id,j=current
+ if(id)return details(jobs().find(x=>x.id===id))
+ if(f!==undefined){filter=+f;return render()}
+ if(a==='prev'||a==='next'){let d=date(period+'-01');d.setMonth(d.getMonth()+(a==='prev'?-1:1));if(d.getFullYear()<1900||d.getFullYear()>9999)return;period=iso(d).slice(0,7);filter=0;return render()}
+ if(a.startsWith('event')){current=jobs().find(x=>x.id===a.slice(5));return calendarGuide(current)}
+ if(a.startsWith('deduct')&&a!=='deductions'){edit(jobs().find(x=>x.id===a.slice(6)));$('discountBlock').scrollIntoView({block:'center'});return}
+ if(a.startsWith('resume'))return edit(jobs().find(x=>x.id===a.slice(6)))
+ if(a.startsWith('undo'))return openSheet('¿Quitar este pago?',item('Importe',fmt(j.pay[+a.slice(4)].n))+btn('remove'+a.slice(4),'Quitar pago')+btn('back','Cancelar','secondary'))
+ if(a.startsWith('remove')){j.pay.splice(+a.slice(6),1);render();return details(j)}
+ if(expenseAction(a)||goalAction(a))return
+ let actions={dataSync,syncEnable:()=>syncAction('syncEnable'),syncRetry:()=>syncAction('syncRetry'),syncDisable:()=>syncAction('syncDisable'),syncExport:()=>syncAction('syncExport'),budget,budgetEdit:editBudget,budgetCopy:copyBudget,history:historyView,expenses,expenseNew:()=>editExpense(),expenseCopy:copyExpenses,compare,agenda,raises,goals,goalNew:()=>saveGoal(),sac,scan,quickRate,clearRate:()=>{delete db.hourDraft;save();quickRate()},ics:()=>calendarAlert(j),guide:()=>calendarGuide(j),alerts:alertOptions,review:reviewDay,enablePush,disablePush,calendarReminders,deductions,settle:()=>settle(j),logout,leave:()=>location.reload(),manual:async()=>toast(await save()?'Cambios guardados en este navegador':'No se pudo guardar'),copy:()=>copySalary(j),calc:()=>{let q=parseMoney($('qty').value),r=parseMoney($('rate').value),cents=Math.round(q*r/100);if(!(cents>0&&cents<1e12))return dlg.querySelector('.error').textContent='Revisá la cantidad y el precio unitario.';let formEl=dlg.querySelector('form'),get=n=>formEl.elements.namedItem(n);get(get('kind').value==='salary'?'gross':'sum').value=raw(cents);dlg.querySelector('details').open=false;formEl.oninput();dlg.querySelector('.error').textContent=''},mode:switcher,settings,backup,switch:switcher,change:()=>{db.demo=!db.demo;period=now();tab=filter=0;finish()},reset:()=>{for(let k in db.drafts)if(k.startsWith('ejemplo-'))delete db.drafts[k];if(db.goals)delete db.goals.demo;delete db.expenses.demo;delete db.budgets.demo;for(let k of Object.keys(db.sacDrafts||{}))if(JSON.parse(k)[0]==='demo')delete db.sacDrafts[k];db.test=samples();period=now();filter=0;finish('Ejemplos restablecidos')},month:calendar,today:()=>{period=now();filter=0;finish()},hide:()=>{db.hide=!db.hide;render()},all:()=>{filter=0;render()},home:()=>{tab=filter=0;render();window.scrollTo(0,0)},stats:()=>{tab=1;render();window.scrollTo(0,0)},new:()=>edit(),add:()=>edit(),close:closeEditor,pay:()=>payment(j),edit:()=>edit(j),delete:()=>openSheet('¿Eliminar trabajo?','<p>Se eliminará '+esc(j.name)+' y su historial de pagos.</p>'+btn('confirm','Eliminar')+btn('back','Cancelar','secondary')),confirm:()=>{delete db.drafts[draftKey(j)];jobs().splice(jobs().indexOf(j),1);finish('Trabajo eliminado')},back:()=>details(j)}
+ actions[a]?.()
+})
+paths.bell='M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4'
+$('alerts').innerHTML=icon('bell',21)
+const argentina=()=>new Date(Date.now()-10800000).toISOString().slice(0,10)
+const realUpcoming=()=>[...db.real.filter(j=>due(j)>0).map(j=>({name:j.name,when:j.when,n:due(j),kind:'Cobro'})),...(db.expenses.real||[]).filter(x=>!x.paid).map(x=>({name:x.name,when:x.when,n:x.n,kind:'Gasto'}))]
+const forToday=()=>db.real.filter(j=>j.when===argentina()&&due(j)>0)
+function showToday(){
+ const list=realUpcoming().filter(x=>x.when>=argentina()&&x.when<=iso(new Date(date(argentina()).getTime()+86400000))),n=list.length
+ $('payday').innerHTML=!db.demo&&n?btn('review',icon('bell')+'<div>Tenés cobros o vencimientos próximos<small>'+ n+(n===1?' movimiento':' movimientos')+' hoy o mañana · Revisar</small></div>','notice'):''
+ $('alerts').className=n&&!db.demo?'on':''
+}
+function reviewDay(){
+ if(db.demo){db.demo=false;period=argentina().slice(0,7);tab=filter=0;render()}
+ const end=iso(new Date(date(argentina()).getTime()+7*86400000)),list=realUpcoming().filter(x=>x.when<=end).sort((a,b)=>a.when.localeCompare(b.when))
+ openSheet('Próximos cobros y gastos',list.length?'<div class="card">'+list.map(x=>'<div class="line item"><div><b>'+esc(x.name)+'</b><small>'+short(x.when)+' · '+x.kind+'</small></div><b>'+amount(x.n)+'</b></div>').join('')+'</div>':'<p>No tenés cobros o gastos próximos.</p>')
+}
+let syncing=Promise.resolve(),synced='',problem='',dispatchReady=false
+const prefs=()=>{try{return JSON.parse(localStorage.getItem(vault.deviceKey)||'null')}catch{return null}}
+const writePrefs=v=>localStorage.setItem(vault.deviceKey,JSON.stringify(v))
+async function register(id,endpoint,days){
+ let res=await fetch('/alerts/device',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id,endpoint,days})})
+ if(!res.ok||!(await res.json()).ok)throw Error()
+}
+function reminderDays(){
+ const now=argentina()
+ return [...new Set(realUpcoming().flatMap(x=>[x.when,iso(new Date(date(x.when).getTime()-86400000))]).filter(d=>d>=now))].sort().slice(0,3660)
+}
+function refreshPush(){
+ let pref=prefs();if(!pref?.id||!pref.endpoint)return
+ const days=reminderDays(),key=JSON.stringify([pref.id,pref.endpoint,days])
+ if(key===synced)return;synced=key
+ syncing=syncing.catch(()=>{}).then(()=>register(pref.id,pref.endpoint,days)).catch(()=>{synced='';problem='No se pudieron actualizar los avisos.'})
+}
+async function getDispatchState(){
+ try{let res=await fetch('/alerts/report',{cache:'no-store'});if(!res.ok)return false;let d=await res.json();return !!d.checked&&Date.now()-Date.parse(d.checked.replace(/Z$/,'-03:00'))<2*86400000}catch{return false}
+}
+function alertOptions(msg=''){
+ let dates=reminderDays(),pref=prefs()
+ openSheet('Avisos y vencimientos','<div class="estimate"><b>¡No te pierdas un cobro ni un vencimiento!</b></div><p>Recordatorios hoy, mañana y en el calendario.</p>'+btn('review','Ver próximos movimientos','secondary')+
+ '<h3 style="margin-top:22px">Con la app cerrada</h3><div class="delivery" id="pushState">Comprobando el servicio de avisos…</div>'+
+ (pref?.id?btn('disablePush','Desactivar avisos de este dispositivo','danger'):btn('enablePush','Activar notificaciones del dispositivo'))+
+ (dates.length?btn('calendarReminders','Descargar recordatorios (.ics)','secondary'):'<p>Registrá un cobro o gasto pendiente para crear recordatorios.</p>')+
+ '<p>En iPhone, agregá MiBalance a la pantalla de inicio antes de activar avisos. El sistema debe tener permisos de notificaciones.</p>'+
+ (problem?'<p>'+esc(problem)+'</p>':'')+(msg?'<p>'+esc(msg)+'</p>':''))
+ const state=$('pushState')
+ getDispatchState().then(ok=>{dispatchReady=ok;if(state.isConnected)state.textContent=(prefs()?.id?'Dispositivo registrado. ':'')+(ok?'Servicio de avisos comprobado. La entrega depende de los permisos del navegador.':'El envío con la app cerrada no está confirmado; usá el calendario como respaldo.')})
+}
+async function enablePush(){
+ try{
+  if(!('Notification'in window)||!('serviceWorker'in navigator)||!('PushManager'in window))return alertOptions('Este navegador no admite avisos web. Usá los recordatorios del calendario.')
+  if(Notification.permission!=='granted'&&await Notification.requestPermission()!=='granted')return alertOptions('No diste permiso de notificaciones. Podés activarlo desde el navegador.')
+  let r=await fetch('/alerts/key');if(!r.ok)throw Error()
+  const {key}=await r.json()
+  const k=Uint8Array.from(atob(key.replaceAll('-','+').replaceAll('_','/')+'='.repeat((4-key.length%4)%4)),c=>c.charCodeAt(0))
+  const reg=await navigator.serviceWorker.register('/sw.js');let ready=await navigator.serviceWorker.ready
+  let sub=await ready.pushManager.getSubscription()||await ready.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:k})
+  const id=prefs()?.id||uid()
+  await register(id,sub.endpoint,reminderDays());writePrefs({id,endpoint:sub.endpoint});synced='';refreshPush()
+  alertOptions('Dispositivo registrado; mirá arriba el estado del servicio de avisos.')
+ }catch{alertOptions('No se pudo activar la notificación web. Los recordatorios de calendario siguen disponibles.')}
+}
+async function disablePush(){
+ try{
+  await syncing
+  const p=prefs();if(p?.id)await register(p.id,null,[])
+  writePrefs(null);synced=problem=''
+  await (await (await navigator.serviceWorker.getRegistration())?.pushManager.getSubscription())?.unsubscribe()
+  alertOptions('Avisos desactivados en este dispositivo.')
+ }catch{alertOptions('No se pudo desactivar; revisá la conexión y volvé a intentarlo.')}
+}
+function calendarReminders(){
+ const time=d=>d.toISOString().replace(/[-:]/g,'').split('.')[0]+'Z',stamp=time(new Date())
+ const days=reminderDays(),events=days.map(d=>{
+  const start=new Date(d+'T09:00:00-03:00')
+  return ['BEGIN:VEVENT','UID:mibalance-'+d+'@'+location.hostname,'DTSTAMP:'+stamp,'DTSTART:'+time(start),'DTEND:'+time(new Date(+start+600000)),'SUMMARY:MiBalance · Revisá cobros y gastos','DESCRIPTION:Revisá tus cobros y vencimientos en MiBalance.','BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:Revisá MiBalance','TRIGGER:PT0M','END:VALARM','END:VEVENT'].join('\r\n')
+ })
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//MiBalance//AR//ES',...events,'END:VCALENDAR',''].join('\r\n')],{type:'text/calendar;charset=utf-8'}));a.download='MiBalance-recordatorios.ics';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+}
+function refreshToday(){showToday();refreshPush()}
+window.addEventListener('online',refreshToday)
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshToday()})
+setInterval(refreshToday,60000)
+navigator.serviceWorker?.addEventListener('message',e=>{if(e.data==='payday')reviewDay()})
+render()
+if(location.search==='?hoy=1'){history.replaceState(null,'','/');reviewDay()}
+
+}
+</script><script>'use strict'
+;(()=>{
+ const el=id=>document.getElementById(id),feedback=m=>el('feedback').textContent=m
+ const legacy='cuantocobro.v1',prefix='cuantocobro.perfil.',enc=new TextEncoder(),dec=new TextDecoder()
+ const bytes=s=>Uint8Array.from(atob(s),x=>x.charCodeAt(0))
+ function b64(a){let s='';for(let i=0;i<a.length;i+=8192)s+=String.fromCharCode(...a.subarray(i,i+8192));return btoa(s)}
+ const random=n=>crypto.getRandomValues(new Uint8Array(n)),digest=async s=>new Uint8Array(await crypto.subtle.digest('SHA-256',enc.encode(s)))
+ const hex=a=>Array.from(a,x=>x.toString(16).padStart(2,'0')).join('')
+ const fingerprint=async s=>hex(await digest(s))
+ async function derive(pass,salt){
+  const material=await crypto.subtle.importKey('raw',enc.encode(pass),'PBKDF2',false,['deriveKey'])
+  return crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt,iterations:600000},material,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])
+ }
+ function validRecord(s){try{let x=JSON.parse(s);return x.v===1&&typeof x.salt==='string'&&typeof x.iv==='string'&&typeof x.payload==='string'&&bytes(x.salt).length===16&&bytes(x.iv).length===12&&Object.keys(x).length===4}catch{return false}}
+ async function decrypt(s,key,name){if(!validRecord(s))throw Error();let r=JSON.parse(s);return JSON.parse(dec.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes(r.iv),additionalData:enc.encode(name)},key,bytes(r.payload))))}
+ let creating=false,busy=false
+ function mode(next){
+  creating=next
+  el('welcome').textContent=next?'Crear usuario':'Iniciar sesión'
+  el('enter').textContent=next?'Crear usuario e ingresar':'Ingresar'
+  el('toggleMode').textContent=next?'Ya tengo usuario':'Crear usuario'
+  el('pass').type='password';el('showPass').textContent='Mostrar'
+  el('pass').autocomplete=next?'new-password':'current-password'
+  el('pass').value=el('again').value=''
+  el('more').hidden=el('again').disabled=!next;el('again').required=next
+  el('restoreBox').hidden=next
+  feedback('')
+  try{
+   el('previous').hidden=!localStorage.getItem(legacy)
+   el('previous').textContent=next?'Al crear este perfil se van a importar los datos anteriores de este navegador.':'¿Ya usabas la app? Creá tu primer usuario para conservar tus trabajos y borradores.'
+  }catch{feedback('Habilitá el almacenamiento en este navegador.')}
+ }
+ mode(false)
+ el('toggleMode').onclick=()=>mode(!creating)
+ el('showPass').onclick=()=>{
+  const show=el('pass').type==='password'
+  el('pass').type=show?'text':'password';el('showPass').textContent=show?'Ocultar':'Mostrar'
+ }
+ setTimeout(()=>{el('intro').hidden=true;el('access').hidden=false},900)
+ el('login').onsubmit=async e=>{
+  e.preventDefault()
+  if(busy)return
+  const email=el('mail').value.trim().toLowerCase(),pass=el('pass').value
+  if(!crypto.subtle)return feedback('Abrí la app desde su enlace seguro.')
+  if(!pass)return feedback('Ingresá una contraseña.')
+  if(creating&&pass!==el('again').value)return feedback('Las contraseñas no coinciden.')
+  busy=el('enter').disabled=el('toggleMode').disabled=true
+  feedback('')
+  try{
+   const digestEmail=await digest(email),name=prefix+b64(digestEmail),profile=hex(digestEmail),cloudKey=name+'.cloud'
+   const cloudPath='/api/vault/'+profile
+   async function cloudRead(){
+    const res=await fetch(cloudPath,{cache:'no-store',signal:AbortSignal.timeout(8000)})
+    if(!res.ok)throw Error('cloud')
+    let x=await res.json();if(x.record!==null&&!validRecord(x.record))throw Error('cloud')
+    return x
+   }
+   async function cloudWrite(record,expected){
+    const res=await fetch(cloudPath,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({record,expected}),signal:AbortSignal.timeout(8000)})
+    if(res.status===409)throw Error('conflict')
+    if(!res.ok)throw Error('cloud')
+    return await res.json()
+   }
+   let disk=localStorage.getItem(name),record=disk&&JSON.parse(disk),meta
+   try{meta=JSON.parse(localStorage.getItem(cloudKey)||'null')}catch{}
+   let status=meta?.enabled?'Copia en nube activada':'Solo en este dispositivo',cloudEnabled=!!meta?.enabled
+   let remote
+   if(!disk||cloudEnabled)try{remote=await cloudRead()}catch{if(cloudEnabled)status='Sin conexión a la copia; tus datos locales siguen guardados.'}
+   if(creating&&(disk||remote?.record))return feedback('Ya existe ese perfil en este dispositivo o en tu copia de nube. Elegí Iniciar sesión.')
+   let restored=false
+   const file=el('restoreFile').files[0]
+   if(!creating&&file){
+    if(disk)return feedback('Este dispositivo ya tiene datos. No vamos a sobrescribirlos. Restaurá en un navegador sin ese perfil.')
+    if(file.size>8e6)return feedback('El archivo supera el tamaño admitido.')
+    const x=JSON.parse(await file.text())
+    if(x.profile!==profile||!validRecord(x.record))return feedback('La copia no corresponde a ese correo o no es válida.')
+    disk=x.record;record=JSON.parse(disk);restored=true;cloudEnabled=false;meta=null
+   }else if(!creating&&!disk&&remote?.record){disk=remote.record;record=JSON.parse(disk);restored=true;cloudEnabled=true;meta={enabled:true,etag:remote.etag,hash:await fingerprint(disk)}}
+   else if(!creating&&disk&&cloudEnabled&&remote?.record){
+    if(remote.etag!==meta.etag&&await fingerprint(disk)===meta.hash){
+     const r=JSON.parse(remote.record),candidate=await derive(pass,bytes(r.salt))
+     try{await decrypt(remote.record,candidate,name);disk=remote.record;record=r;restored=true;meta={enabled:true,etag:remote.etag,hash:await fingerprint(disk)}}catch{status='No se pudo abrir la copia. Se conservaron los datos locales.'}
+    }else if(remote.etag!==meta.etag){status='Hay cambios en dos dispositivos; descarga una copia de seguridad antes de resolverlos.'}
+   }
+   if(!creating&&!record)return feedback('No encontramos ese perfil en este navegador ni una copia accesible. También podés restaurar un archivo cifrado.')
+   let salt=record?bytes(record.salt):random(16),secret=await derive(pass,salt),data=null,chain=Promise.resolve()
+   let localOriginal=localStorage.getItem(name)
+   const saveMeta=()=>localStorage.setItem(cloudKey,JSON.stringify(meta))
+   async function syncNow(){
+    if(!cloudEnabled||!disk)return false
+    try{
+     const candidate=disk,hash=await fingerprint(candidate);if(meta?.hash===hash){status='Copia sincronizada';return true}
+     const remote=await cloudWrite(candidate,meta?.etag??null)
+     meta={enabled:true,etag:remote.etag,hash};saveMeta();status='Copia sincronizada';return true
+    }catch(e){status=e.message==='conflict'?'Conflicto entre dispositivos. Tus datos locales están a salvo; descargá una copia antes de continuar.':'Copia pendiente: revisá la conexión.';return false}
+   }
+   async function persist(value){
+    const iv=random(12)
+    const ciphertext=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:enc.encode(name)},secret,enc.encode(value)))
+    const next=JSON.stringify({v:1,salt:b64(salt),iv:b64(iv),payload:b64(ciphertext)})
+    if(localStorage.getItem(name)!==disk)throw Error('stale')
+    localStorage.setItem(name,next);disk=next
+    if(cloudEnabled)await syncNow()
+   }
+   if(record){
+    try{data=await decrypt(disk,secret,name);if(data!==null&&(!Array.isArray(data.real)||!Array.isArray(data.test)))throw Error()}
+    catch{return feedback('No se pudo abrir el perfil. Revisá tu contraseña.')}
+    if(restored){
+     if(localStorage.getItem(name)!==localOriginal)throw Error('stale')
+     localStorage.setItem(name,disk)
+     if(cloudEnabled&&meta)saveMeta()
+    }
+   }else{
+    const old=localStorage.getItem(legacy)
+    if(old){
+     data=JSON.parse(old)
+     if(!Array.isArray(data.real)||!Array.isArray(data.test))throw Error()
+     data.demo=false
+    }
+    await persist(JSON.stringify(data))
+    if(old&&localStorage.getItem(legacy)===old&&localStorage.getItem(name)===disk)localStorage.removeItem(legacy)
+   }
+   el('login').reset();el('pass').value=el('again').value=''
+   const vault={email,data,deviceKey:name+'.push',save(value){
+    chain=chain.catch(()=>{}).then(()=>persist(value))
+    return chain
+   },syncStatus:()=>status,cloudEnabled:()=>cloudEnabled,
+   async enableCloud(){
+    await chain
+    try{
+     const x=await cloudRead()
+     if(x.record&&x.record!==disk){
+      if(meta?.etag===x.etag&&cloudEnabled)return syncNow()
+      status='Ya hay otra copia cifrada. Para proteger tus datos no la sobrescribimos; descargá tu copia y recuperá la otra en un navegador limpio.'
+      return false
+     }
+     cloudEnabled=true;meta={enabled:true,etag:x.etag,hash:x.record===disk?await fingerprint(disk):null};saveMeta();return syncNow()
+    }catch{status='No se pudo conectar con el respaldo. Tu información sigue en el dispositivo.';return false}
+   },
+   async retryCloud(){await chain;return syncNow()},
+   disableCloud(){cloudEnabled=false;meta={enabled:false};saveMeta();status='Solo guardado local. La última copia en nube se conserva.'},
+   async exportBackup(){
+    await chain;const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({format:'mibalance-cifrado-v1',profile,record:disk})],{type:'application/json'}));a.download='MiBalance-copia-cifrada.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000)
+   }}
+   window.openPayroll(vault);delete window.openPayroll;el('entrance').remove();el('workspace').hidden=false;window.scrollTo(0,0)
+  }catch{feedback('No se pudo abrir el perfil. Revisá la copia, el espacio y los permisos del navegador.')}
+  finally{busy=el('enter').disabled=el('toggleMode').disabled=false}
+ }
+ window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()})
+})()
+</script></body></html>
